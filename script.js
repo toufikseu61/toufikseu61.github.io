@@ -1,330 +1,372 @@
-document.addEventListener('DOMContentLoaded', function() {
-    // Get the root element to set CSS variables
-    const root = document.documentElement;
-    
-    // --- Custom Cursor ---
-    const cursorDot = document.querySelector('.cursor-dot');
-    const cursorOutline = document.querySelector('.cursor-outline');
-
-    if (cursorDot && cursorOutline) {
-        // Update CSS variables with mouse coordinates
-        window.addEventListener('mousemove', function(e) {
-            root.style.setProperty('--x', e.clientX + 'px');
-            root.style.setProperty('--y',e.clientY + 'px');
-        });
-
-        // Add hover effect for links and buttons by changing the scale variable
-        const links = document.querySelectorAll('a, button');
-        links.forEach(link => {
-            link.addEventListener('mouseenter', () => {
-                root.style.setProperty('--scale', 1.7); // Enlarge the cursor outline
-            });
-            link.addEventListener('mouseleave', () => {
-                root.style.setProperty('--scale', 1); // Reset to normal size
-            });
-        });
-    }
-
-
-    // --- Header Scroll Effect ---
-    const header = document.querySelector('header');
-    if (header) { // Check if header exists
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                header.classList.add('bg-white', 'shadow-lg');
-            } else {
-                header.classList.remove('bg-white', 'shadow-lg');
-            }
-        });
-    }
-
-    // --- Smooth Scrolling ---
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetElement = document.querySelector(this.getAttribute('href'));
-            if (targetElement) {
-                targetElement.scrollIntoView({
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-
-    const menuToggle = document.getElementById("mobile-menu");
-    const nav = document.querySelector(".nav");
-
-    if (menuToggle && nav) {
-        menuToggle.addEventListener("click", () => {
-            nav.classList.toggle("show");
-        });
-    }
-
-    // --- Popup Overlay and Modal JavaScript (Blog) ---
-    const mainImageDivs = document.querySelectorAll('.news_list .list_inner .right .main');
-    mainImageDivs.forEach(div => {
-        const imageUrl = div.getAttribute('data-img-url');
-        if (imageUrl) {
-            div.style.backgroundImage = `url('${imageUrl}')`;
-        }
-    });
-
-    const readMoreButtons = document.querySelectorAll('.orido_tm_simple_button a.line_effect');
-    if (readMoreButtons.length > 0) {
-        // Create modal elements only if there are buttons to trigger them
-        const modalOverlay = document.createElement('div');
-        modalOverlay.classList.add('orido_tm_modalbox_overlay');
-        document.body.appendChild(modalOverlay);
-
-        const modalBox = document.createElement('div');
-        modalBox.classList.add('orido_tm_modalbox');
-        modalOverlay.appendChild(modalBox);
-
-        const closeButton = document.createElement('span');
-        closeButton.classList.add('close');
-        closeButton.innerHTML = '&times;';
-        modalBox.appendChild(closeButton);
-
-        readMoreButtons.forEach(button => {
-            button.addEventListener('click', (event) => {
-                event.preventDefault();
-                const listItem = event.target.closest('.list_inner');
-                if (listItem) {
-                    const hiddenDetails = listItem.querySelector('.news_hidden_details');
-                    const popupInformation = hiddenDetails ? hiddenDetails.innerHTML : '';
-                    const postTitle = listItem.querySelector('.left .title h3 a').textContent;
-                    const mainImageDiv = listItem.querySelector('.right .main');
-                    const imageUrl = mainImageDiv ? mainImageDiv.getAttribute('data-img-url') : '';
-                    const author = listItem.querySelector('.left .metabox ul li:first-child span a').textContent;
-                    const date = listItem.querySelector('.left .metabox ul li:last-child span').textContent;
-
-                    modalBox.innerHTML = ''; // Clear previous content
-                    modalBox.appendChild(closeButton); // Re-append close button
-
-                    if (imageUrl) {
-                        const popupImageWrapper = document.createElement('div');
-                        popupImageWrapper.classList.add('modal_image_wrapper');
-                        const popupImage = document.createElement('div');
-                        popupImage.classList.add('main_modal_image');
-                        popupImage.style.backgroundImage = `url('${imageUrl}')`;
-                        popupImageWrapper.appendChild(popupImage);
-                        modalBox.appendChild(popupImageWrapper);
-                    }
-
-                    const metaboxPopup = document.createElement('div');
-                    metaboxPopup.classList.add('metabox_popup');
-                    metaboxPopup.innerHTML = `<ul><li><span><a class="text-main-color" href="#">${author}</a></span></li><li><span>${date}</span></li></ul>`;
-                    modalBox.appendChild(metaboxPopup);
-
-                    const titleElement = document.createElement('h3');
-                    titleElement.textContent = postTitle;
-                    modalBox.appendChild(titleElement);
-
-                    const contentWrapper = document.createElement('div');
-                    contentWrapper.classList.add('modal_text_content');
-                    contentWrapper.innerHTML = popupInformation;
-                    modalBox.appendChild(contentWrapper);
-
-                    modalOverlay.style.display = 'flex';
-                    document.body.style.overflow = 'hidden';
-                }
-            });
-        });
-
-        closeButton.addEventListener('click', () => {
-            modalOverlay.style.display = 'none';
-            document.body.style.overflow = '';
-        });
-
-        modalOverlay.addEventListener('click', (event) => {
-            if (event.target === modalOverlay) {
-                modalOverlay.style.display = 'none';
-                document.body.style.overflow = '';
-            }
-        });
-    }
+// Scroll to top on page load.
+window.addEventListener('load', () => {
+  document.getElementById('top')?.scrollIntoView({ behavior: 'auto', block: 'start' });
 });
 
-// Functions will run after the DOM content has loaded
-document.addEventListener('DOMContentLoaded', function() {
-    
-    // --- LOGIC FOR TEXT LOAD ANIMATION ---
-    const elementsToAnimate = document.querySelectorAll('.animated-text');
-    
-    elementsToAnimate.forEach((el) => {
-        const delay = el.style.transitionDelay || '0s'; // Get delay from inline style
-        setTimeout(() => {
-            el.classList.add('visible');
-        }, parseFloat(delay) * 1000);
+// Mobile navigation toggle.
+const menuToggle = document.getElementById('menuToggle');
+const primaryNavigation = document.getElementById('primaryNavigation');
+const navLinks = document.querySelectorAll('.nav-links a');
+const dropdownToggles = document.querySelectorAll('.nav-dropdown-toggle');
+const rootElement = document.documentElement;
+const themeToggle = document.getElementById('themeToggle');
+const mobileMediaQuery = window.matchMedia('(max-width: 768px)');
+
+function closeAllDropdowns() {
+  document.querySelectorAll('.nav-dropdown.is-open').forEach((dropdown) => {
+    dropdown.classList.remove('is-open');
+    dropdown.querySelector('.nav-dropdown-toggle')?.setAttribute('aria-expanded', 'false');
+  });
+}
+
+function closeMobileNavigation() {
+  primaryNavigation?.classList.remove('open');
+  menuToggle?.classList.remove('active');
+  menuToggle?.setAttribute('aria-expanded', 'false');
+  menuToggle?.setAttribute('aria-label', 'Open menu');
+  document.body.classList.remove('nav-open');
+}
+
+if (menuToggle && primaryNavigation) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = primaryNavigation.classList.toggle('open');
+    menuToggle.classList.toggle('active', isOpen);
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    document.body.classList.toggle('nav-open', isOpen);
+  });
+}
+
+dropdownToggles.forEach((toggle) => {
+  toggle.addEventListener('click', () => {
+    const dropdown = toggle.closest('.nav-dropdown');
+    if (!dropdown) return;
+
+    if (!mobileMediaQuery.matches) {
+      closeAllDropdowns();
+    }
+
+    const isOpen = dropdown.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+
+    if (isOpen) {
+      document.querySelectorAll('.nav-dropdown.is-open').forEach((otherDropdown) => {
+        if (otherDropdown === dropdown) return;
+        otherDropdown.classList.remove('is-open');
+        otherDropdown.querySelector('.nav-dropdown-toggle')?.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
+});
+
+dropdownToggles.forEach((toggle) => {
+  toggle.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    toggle.click();
+  });
+});
+
+navLinks.forEach((link) => {
+  link.addEventListener('click', (event) => {
+    if (mobileMediaQuery.matches) {
+      event.preventDefault();
+      const targetId = link.getAttribute('href');
+
+      closeMobileNavigation();
+      closeAllDropdowns();
+
+      if (targetId) {
+        const targetSection = document.querySelector(targetId);
+        targetSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      return;
+    }
+
+    closeMobileNavigation();
+    closeAllDropdowns();
+  });
+});
+
+window.addEventListener('resize', () => {
+  if (!mobileMediaQuery.matches) {
+    closeMobileNavigation();
+    closeAllDropdowns();
+  }
+});
+
+document.addEventListener('click', (event) => {
+  if (!primaryNavigation || !menuToggle || !mobileMediaQuery.matches) return;
+
+  const target = event.target;
+  const clickedInsideNav = primaryNavigation.contains(target) || menuToggle.contains(target) || themeToggle?.contains(target);
+
+  if (!clickedInsideNav) {
+    closeAllDropdowns();
+
+    if (window.innerWidth <= 768) {
+      closeMobileNavigation();
+    }
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    closeAllDropdowns();
+    closeMobileNavigation();
+  }
+});
+
+// Navigation active state based on visible section.
+const sections = document.querySelectorAll('section[id]');
+const navItems = document.querySelectorAll('.nav-links a');
+
+const activeObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navItems.forEach((item) => {
+        item.classList.toggle('active', item.getAttribute('href') === `#${entry.target.id}`);
+      });
     });
+  },
+  { threshold: 0.45 }
+);
 
-    // --- LOGIC FOR TYPING EFFECT ---
-    const typedTextSpan = document.getElementById("typed-designation");
-    
-    if (typedTextSpan) {
-        const textArray = ["Web Designer.", "Developer.", "Freelancer."];
-        const typingDelay = 150; 
-        const erasingDelay = 100; 
-        const newTextDelay = 2000; 
-        let textArrayIndex = 0; 
-        let charIndex = 0; 
+sections.forEach((section) => activeObserver.observe(section));
 
-        function type() {
-            if (charIndex < textArray[textArrayIndex].length) {
-                typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
-                charIndex++;
-                setTimeout(type, typingDelay);
-            } else {
-                setTimeout(erase, newTextDelay);
-            }
-        }
+// Scroll-triggered reveal animations.
+const revealElements = document.querySelectorAll('.reveal');
 
-        function erase() {
-            if (charIndex > 0) {
-                typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
-                charIndex--;
-                setTimeout(erase, erasingDelay);
-            } else {
-                textArrayIndex++;
-                if (textArrayIndex >= textArray.length) textArrayIndex = 0;
-                setTimeout(type, typingDelay + 500);
-            }
-        }
-        
-        setTimeout(type, 1200);
-    }
-
-    // --- CONTACT FORM & EMAILJS LOGIC ---
-    const sayHelloBtn = document.getElementById('sayHelloBtn');
-    const contactModal = document.getElementById('contactModal');
-    const contactModalCloseButton = document.querySelector('#contactModal .close-button'); 
-    
-    // Select the specific send button by the ID we added in HTML
-    const sendEmailBtn = document.getElementById('sendEmailBtn');
-    // Select the status message placeholder
-    const statusMsg = document.getElementById('form-status');
-    
-    const formInputs = document.querySelectorAll('#contactModal input, #contactModal textarea'); 
-
-    // Function to show the modal
-    function showModal() {
-        if (!contactModal) return;
-        contactModal.classList.remove('hidden');
-        setTimeout(() => {
-            contactModal.classList.add('show');
-        }, 10);
-        document.body.style.overflow = 'hidden'; 
-    }
-
-    // Function to close the modal
-    function closeModal() {
-        if (!contactModal) return;
-        contactModal.classList.remove('show');
-        contactModal.addEventListener('transitionend', function handler() {
-            contactModal.classList.add('hidden');
-            document.body.style.overflow = ''; 
-            contactModal.removeEventListener('transitionend', handler);
-        });
-    }
-
-    // Function to clear form fields
-    function clearFormFields() {
-        formInputs.forEach(input => {
-            input.value = ''; 
-        });
-    }
-
-    // Event listener for "Say Hello"
-    if (sayHelloBtn) { 
-        sayHelloBtn.addEventListener('click', showModal);
-    }
-
-    // Event listener for Close Button
-    if (contactModalCloseButton) {
-        contactModalCloseButton.addEventListener('click', closeModal);
-    }
-
-    // --- UPDATED EMAIL SENDING LOGIC ---
-    if (sendEmailBtn) {
-        sendEmailBtn.addEventListener('click', (event) => {
-            event.preventDefault();
-            
-            // 1. Get Values
-            const name = document.getElementById('contact-name').value;
-            const phone = document.getElementById('contact-phone').value;
-            const email = document.getElementById('contact-email').value;
-            const subject = document.getElementById('contact-subject').value;
-            const message = document.getElementById('contact-message').value;
-
-            // 2. Basic Validation
-            if (!name || !email || !message) {
-                if (statusMsg) {
-                    statusMsg.textContent = "Please fill in Name, Email, and Message.";
-                    statusMsg.style.color = "red";
-                }
-                return;
-            }
-
-            // 3. Prepare parameters for EmailJS
-            const templateParams = {
-                from_name: name,
-                phone_number: phone,
-                reply_to: email,
-                subject: subject,
-                message: message
-            };
-
-            // 4. Change button text to show loading
-            const originalText = sendEmailBtn.innerHTML;
-            sendEmailBtn.innerHTML = 'Sending...';
-            sendEmailBtn.disabled = true;
-
-            // 5. Send via EmailJS
-            // REPLACE THESE WITH YOUR ACTUAL IDS FROM EMAILJS DASHBOARD
-            emailjs.send('service_icsxz1r', 'template_27u0q97', templateParams)
-                .then(function(response) {
-                    console.log('SUCCESS!', response.status, response.text);
-                    if (statusMsg) {
-                        statusMsg.textContent = "Message sent successfully!";
-                        statusMsg.style.color = "green";
-                    }
-                    
-                    // Clear form
-                    clearFormFields();
-                    
-                    // Reset button and close modal after a delay
-                    setTimeout(() => {
-                        sendEmailBtn.innerHTML = originalText;
-                        sendEmailBtn.disabled = false;
-                        if (statusMsg) statusMsg.textContent = "";
-                        closeModal();
-                    }, 2000);
-                    
-                }, function(error) {
-                    console.log('FAILED...', error);
-                    if (statusMsg) {
-                        statusMsg.textContent = "Failed to send. Please try again.";
-                        statusMsg.style.color = "red";
-                    }
-                    sendEmailBtn.innerHTML = originalText;
-                    sendEmailBtn.disabled = false;
-                });
-        });
-    }
-
-    // Close modal when clicking on overlay
-    if (contactModal) { 
-        contactModal.addEventListener('click', (event) => {
-            if (event.target === contactModal) {
-                closeModal();
-            }
-        });
-    }
-
-    // Close modal with Escape key
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && contactModal && contactModal.classList.contains('show')) {
-            closeModal();
-        }
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
     });
+  },
+  { threshold: 0.18 }
+);
+
+revealElements.forEach((element) => revealObserver.observe(element));
+
+// Theme toggle with persistence.
+const savedTheme = localStorage.getItem('portfolio-theme');
+
+if (savedTheme === 'light') {
+  rootElement.setAttribute('data-theme', 'light');
+  themeToggle?.setAttribute('aria-pressed', 'true');
+}
+
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const nextTheme = rootElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+
+    if (nextTheme === 'dark') {
+      rootElement.removeAttribute('data-theme');
+    } else {
+      rootElement.setAttribute('data-theme', 'light');
+    }
+
+    localStorage.setItem('portfolio-theme', nextTheme);
+    themeToggle.setAttribute('aria-pressed', String(nextTheme === 'light'));
+  });
+}
+
+// Dynamic typing effect for hero roles.
+const typingText = document.getElementById('typingText');
+const typingRoles = ['CSE Graduate', 'Cyber Security Researcher', 'Web Developer'];
+
+if (typingText) {
+  let roleIndex = 0;
+  let charIndex = 0;
+  let deleting = false;
+
+  const tick = () => {
+    const currentRole = typingRoles[roleIndex];
+    const nextText = deleting ? currentRole.slice(0, charIndex - 1) : currentRole.slice(0, charIndex + 1);
+    typingText.textContent = nextText;
+    charIndex = deleting ? charIndex - 1 : charIndex + 1;
+
+    if (!deleting && charIndex === currentRole.length) {
+      deleting = true;
+      setTimeout(tick, 1200);
+      return;
+    }
+
+    if (deleting && charIndex === 0) {
+      deleting = false;
+      roleIndex = (roleIndex + 1) % typingRoles.length;
+    }
+
+    setTimeout(tick, deleting ? 55 : 95);
+  };
+
+  tick();
+}
+
+// Testimonials slider.
+const testimonials = [
+  {
+    name: 'Research Lead',
+    role: 'Security Review',
+    company: 'Private Lab',
+    quote: 'Toufik communicates clearly and thinks like a researcher. The deliverables are structured, practical, and technically grounded.',
+  },
+  {
+    name: 'IT Supervisor',
+    role: 'University IT Department',
+    company: 'Internship Mentor',
+    quote: 'Reliable, detail-oriented, and fast to adapt. His support work and web tasks were handled with professionalism.',
+  },
+  {
+    name: 'Project Collaborator',
+    role: 'Web Development',
+    company: 'Freelance Client',
+    quote: 'The final interface looked refined and secure-minded. The dark theme and polish made the project feel premium.',
+  },
+];
+
+const testimonialCard = document.getElementById('testimonialCard');
+const testimonialDots = document.getElementById('testimonialDots');
+const testimonialPrev = document.getElementById('testimonialPrev');
+const testimonialNext = document.getElementById('testimonialNext');
+
+let testimonialIndex = 0;
+
+function renderTestimonials() {
+  if (!testimonialCard || !testimonialDots) return;
+
+  const item = testimonials[testimonialIndex];
+
+  testimonialCard.innerHTML = `
+    <p class="testimonial-quote">${item.quote}</p>
+    <div>
+      <strong>${item.name}</strong>
+      <div class="testimonial-meta">
+        <span>${item.role}</span>
+        <span>${item.company}</span>
+      </div>
+    </div>
+  `;
+
+  testimonialDots.innerHTML = testimonials
+    .map((_, index) => `<button class="testimonial-dot ${index === testimonialIndex ? 'active' : ''}" type="button" aria-label="Go to testimonial ${index + 1}" data-index="${index}"></button>`)
+    .join('');
+
+  testimonialDots.querySelectorAll('.testimonial-dot').forEach((dot) => {
+    dot.addEventListener('click', () => {
+      testimonialIndex = Number(dot.dataset.index);
+      renderTestimonials();
+    });
+  });
+}
+
+testimonialPrev?.addEventListener('click', () => {
+  testimonialIndex = (testimonialIndex - 1 + testimonials.length) % testimonials.length;
+  renderTestimonials();
+});
+
+testimonialNext?.addEventListener('click', () => {
+  testimonialIndex = (testimonialIndex + 1) % testimonials.length;
+  renderTestimonials();
+});
+
+renderTestimonials();
+
+// Terminal-style chatbot widget.
+const chatFab = document.getElementById('chatFab');
+const chatWidget = document.getElementById('chatWidget');
+const chatClose = document.getElementById('chatClose');
+const chatForm = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
+const chatMessages = document.getElementById('chatMessages');
+const backToTop = document.getElementById('backToTop');
+
+const faqAnswers = [
+  {
+    keys: ['hire', 'contact', 'work with you', 'email'],
+    reply: 'Absolutely. Use the contact form or email me directly. I usually respond quickly to serious opportunities.',
+  },
+  {
+    keys: ['research', 'paper', 'write-up', 'bug bounty'],
+    reply: 'My research focus includes web vulnerabilities, recon workflows, and ethical hacking notes. Check the Research and Blog sections.',
+  },
+  {
+    keys: ['skills', 'stack', 'what do you know'],
+    reply: 'I focus on front-end engineering, secure UI design, Linux, networking, threat analysis, and penetration-testing fundamentals.',
+  },
+  {
+    keys: ['theme', 'dark mode', 'light mode'],
+    reply: 'Use the switch in the navbar to toggle Hacker Dark Mode and Light Cyber Mode.',
+  },
+];
+
+function addChatMessage(text, sender = 'bot') {
+  if (!chatMessages) return;
+
+  const message = document.createElement('div');
+  message.className = `chat-message ${sender}`;
+  message.textContent = text;
+  chatMessages.appendChild(message);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function botReply(userText) {
+  const normalized = userText.toLowerCase();
+  const matched = faqAnswers.find((item) => item.keys.some((key) => normalized.includes(key)));
+
+  if (matched) {
+    return matched.reply;
+  }
+
+  return 'Command received. If you want to hire me or review my research, go to the contact section or ask about research, skills, or projects.';
+}
+
+chatFab?.addEventListener('click', () => {
+  const isOpen = chatWidget?.classList.toggle('open');
+  chatWidget?.setAttribute('aria-hidden', String(!isOpen));
+  if (isOpen) {
+    chatInput?.focus();
+  }
+});
+
+chatClose?.addEventListener('click', () => {
+  chatWidget?.classList.remove('open');
+  chatWidget?.setAttribute('aria-hidden', 'true');
+});
+
+chatForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const userText = chatInput.value.trim();
+
+  if (!userText) return;
+
+  addChatMessage(`$ ${userText}`, 'user');
+  addChatMessage(botReply(userText), 'bot');
+  chatInput.value = '';
+});
+
+backToTop?.addEventListener('click', (event) => {
+  event.preventDefault();
+  document.getElementById('top')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+// Scroll to top floating button.
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+scrollTopBtn?.addEventListener('click', () => {
+  document.getElementById('top')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+// Demo-only contact form behavior so the page feels functional.
+const contactForm = document.querySelector('.contact-form');
+
+contactForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  alert('Message simulation sent. Connect this form to your backend or email service when ready.');
+  contactForm.reset();
 });

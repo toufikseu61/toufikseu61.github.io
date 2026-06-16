@@ -1,632 +1,772 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Portfolio - Toufik</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Toufik Ahmed Momin portfolio - CSE graduate, cyber security researcher, and web developer." />
+  <title>Toufik Ahmed Momin | Cyber Portfolio</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['JetBrains Mono', 'monospace'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="bg-[var(--bg)] text-[var(--text)] font-sans antialiased">
+  <div id="top"></div>
 
+  <header class="header sticky top-0 z-[1000] backdrop-blur-xl border-b border-line">
+    <nav class="navbar container flex items-center justify-between gap-4 min-h-[78px] relative">
+      <a class="brand text-xs sm:text-sm md:text-base font-extrabold tracking-[0.08em] uppercase font-mono text-[var(--accent)] [text-shadow:var(--glow)]" href="#top">
+        Toufik Ahmed Momin<span class="text-[var(--accent)]">//</span>
+      </a>
 
-    <div class="cursor-dot"></div>
-  <div class="cursor-outline"></div>
+      <ul class="nav-links flex items-center gap-[1.35rem] list-none p-0 m-0 flex-1 justify-center" id="primaryNavigation">
+        <li><a class="nav-link text-[var(--muted)] font-semibold transition-colors duration-200 hover:text-[var(--accent)] hover:[text-shadow:var(--glow)]" href="#hero"><i class="fas fa-terminal w-4 text-center text-[var(--accent)]"></i>Home</a></li>
+        <li><a class="nav-link text-[var(--muted)] font-semibold transition-colors duration-200 hover:text-[var(--accent)] hover:[text-shadow:var(--glow)]" href="#about"><i class="fas fa-user-secret w-4 text-center text-[var(--accent)]"></i>About</a></li>
 
-  <header>...</header>
-  <main>...</main>
-  <footer>...</footer>
+        <li class="nav-dropdown relative">
+          <button class="nav-link nav-dropdown-toggle inline-flex items-center cursor-pointer bg-transparent border-0 p-0 font-inherit text-[var(--text)] font-semibold hover:text-[var(--accent)] hover:[text-shadow:var(--glow)]" type="button" aria-expanded="false" aria-controls="expertiseMenu">
+            <span class="inline-flex items-center gap-2">
+              <i class="fas fa-shield-halved w-4 text-center text-[var(--accent)]"></i>
+              <span>Expertise</span>
+            </span>
+            <svg class="dropdown-caret w-3.5 h-3.5 fill-current transition-transform duration-200" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41Z"/></svg>
+          </button>
+          <ul class="dropdown-menu absolute top-[calc(100%+0.55rem)] left-0 min-w-[210px] p-[0.65rem] m-0 list-none rounded-[18px] border border-[rgba(57,255,136,0.18)] bg-transparent shadow-[0_0_0_1px_rgba(0,212,255,0.06),_0_18px_50px_rgba(0,0,0,0.22)] backdrop-blur-xl opacity-0 -translate-y-2.5 pointer-events-none transition-all duration-200 z-[1100]" id="expertiseMenu">
+            <li><a href="#skills" class="inline-flex items-center gap-2 w-full"><i class="fas fa-code w-4 text-center text-[var(--accent-2)]"></i>Skills</a></li>
+            <li><a href="#experience" class="inline-flex items-center gap-2 w-full"><i class="fas fa-briefcase w-4 text-center text-[var(--accent-2)]"></i>Experience</a></li>
+          </ul>
+        </li>
 
+        <li class="nav-dropdown relative">
+          <button class="nav-link nav-dropdown-toggle inline-flex items-center cursor-pointer bg-transparent border-0 p-0 font-inherit text-[var(--text)] font-semibold hover:text-[var(--accent)] hover:[text-shadow:var(--glow)]" type="button" aria-expanded="false" aria-controls="achievementsMenu">
+            <span class="inline-flex items-center gap-2">
+              <i class="fas fa-trophy w-4 text-center text-[var(--accent)]"></i>
+              <span>Achievements</span>
+            </span>
+            <svg class="dropdown-caret w-3.5 h-3.5 fill-current transition-transform duration-200" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41Z"/></svg>
+          </button>
+          <ul class="dropdown-menu absolute top-[calc(100%+0.55rem)] left-0 min-w-[210px] p-[0.65rem] m-0 list-none rounded-[18px] border border-[rgba(57,255,136,0.18)] bg-transparent shadow-[0_0_0_1px_rgba(0,212,255,0.06),_0_18px_50px_rgba(0,0,0,0.22)] backdrop-blur-xl opacity-0 -translate-y-2.5 pointer-events-none transition-all duration-200 z-[1100]" id="achievementsMenu">
+            <li><a href="#certifications" class="inline-flex items-center gap-2 w-full"><i class="fas fa-certificate w-4 text-center text-[var(--accent-2)]"></i>Certifications</a></li>
+            <li><a href="#courses" class="inline-flex items-center gap-2 w-full"><i class="fas fa-book-open w-4 text-center text-[var(--accent-2)]"></i>Courses</a></li>
+            <li><a href="#activities" class="inline-flex items-center gap-2 w-full"><i class="fas fa-flag w-4 text-center text-[var(--accent-2)]"></i>Activities</a></li>
+          </ul>
+        </li>
 
-   <header class="main-header">
-  <div class="container">
-    <div class="logo">
-      <img src="New Logo.png" alt="Logo" />
-    </div>
-    <nav class="nav">
-      <a href="#hero-section">Home</a>
-      <a href="#experience-section">About</a>
-      <a href="#services-section">Service</a>
-      <a href="#hero-section">Portfolio</a>
-      <a href="#blog">Blog</a>
-      <a href="#contact-call-to-action">Contact</a>
+        <li class="nav-dropdown relative">
+          <button class="nav-link nav-dropdown-toggle inline-flex items-center cursor-pointer bg-transparent border-0 p-0 font-inherit text-[var(--text)] font-semibold hover:text-[var(--accent)] hover:[text-shadow:var(--glow)]" type="button" aria-expanded="false" aria-controls="insightsMenu">
+            <span class="inline-flex items-center gap-2">
+              <i class="fas fa-brain w-4 text-center text-[var(--accent)]"></i>
+              <span>Insights</span>
+            </span>
+            <svg class="dropdown-caret w-3.5 h-3.5 fill-current transition-transform duration-200" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41Z"/></svg>
+          </button>
+          <ul class="dropdown-menu absolute top-[calc(100%+0.55rem)] left-0 min-w-[210px] p-[0.65rem] m-0 list-none rounded-[18px] border border-[rgba(57,255,136,0.18)] bg-transparent shadow-[0_0_0_1px_rgba(0,212,255,0.06),_0_18px_50px_rgba(0,0,0,0.22)] backdrop-blur-xl opacity-0 -translate-y-2.5 pointer-events-none transition-all duration-200 z-[1100]" id="insightsMenu">
+            <li><a href="#research" class="inline-flex items-center gap-2 w-full"><i class="fas fa-flask w-4 text-center text-[var(--accent-2)]"></i>Research</a></li>
+            <li><a href="#blog" class="inline-flex items-center gap-2 w-full"><i class="fas fa-blog w-4 text-center text-[var(--accent-2)]"></i>Blog</a></li>
+          </ul>
+        </li>
+
+        <li><a class="nav-link text-[var(--muted)] font-semibold transition-colors duration-200 hover:text-[var(--accent)] hover:[text-shadow:var(--glow)]" href="#contact"><i class="fas fa-envelope w-4 text-center text-[var(--accent)]"></i>Contact</a></li>
+      </ul>
+
+      <div class="nav-actions flex items-center gap-2 sm:gap-3 ml-auto flex-shrink-0">
+        <button class="theme-toggle w-[58px] h-[34px] p-0 border border-line rounded-full bg-surface inline-flex items-center cursor-pointer shadow-[var(--shadow)]" id="themeToggle" type="button" aria-label="Toggle dark and light mode" aria-pressed="false">
+          <span class="theme-toggle-track w-full h-full p-[3px]">
+            <span class="theme-toggle-thumb w-7 h-7 rounded-full bg-gradient-to-br from-[var(--accent)] to-[var(--accent-2)] grid place-items-center relative transition-transform duration-250 shadow-[var(--glow)]">
+              <svg class="theme-icon theme-icon-sun w-3.5 h-3.5 fill-white absolute inset-0 m-auto opacity-1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10Zm0 3.5a1 1 0 0 1 1 1V23a1 1 0 1 1-2 0v-1.5a1 1 0 0 1 1-1Zm0-20a1 1 0 0 1 1 1V3a1 1 0 1 1-2 0V1.5a1 1 0 0 1 1-1Zm10 10a1 1 0 0 1-1 1h-1.5a1 1 0 1 1 0-2H21a1 1 0 0 1 1 1ZM5.5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1.5a1 1 0 0 1 1 1Zm13.36 7.36a1 1 0 0 1 0 1.41l-1.06 1.06a1 1 0 1 1-1.41-1.41l1.06-1.06a1 1 0 0 1 1.41 0ZM7.2 6.25a1 1 0 0 1 0 1.41L6.14 8.72a1 1 0 1 1-1.41-1.41L5.78 6.25a1 1 0 0 1 1.41 0Zm0 11.5a1 1 0 0 1-1.41 0L4.73 16.7a1 1 0 1 1 1.41-1.41l1.06 1.06a1 1 0 0 1 0 1.41ZM19.2 6.25a1 1 0 0 1 0 1.41l-1.06 1.06a1 1 0 1 1-1.41-1.41l1.06-1.06a1 1 0 0 1 1.41 0Z"/></svg>
+              <svg class="theme-icon theme-icon-moon w-3.5 h-3.5 fill-white absolute inset-0 m-auto opacity-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.2A8.6 8.6 0 0 1 9.8 3a.8.8 0 0 0-1-.9A11 11 0 1 0 21.9 15.2a.8.8 0 0 0-.9-1Z"/></svg>
+            </span>
+          </span>
+        </button>
+        <button class="menu-toggle w-11 h-11 sm:w-12 sm:h-12 border border-line bg-surface rounded-xl cursor-pointer shadow-[var(--shadow)]" id="menuToggle" type="button" aria-label="Open menu" aria-controls="primaryNavigation" aria-expanded="false">
+          <span class="block w-5 h-[2px] mx-auto my-[3px] rounded-full bg-[var(--text)] transition-all duration-200"></span>
+          <span class="block w-5 h-[2px] mx-auto my-[3px] rounded-full bg-[var(--text)] transition-all duration-200"></span>
+          <span class="block w-5 h-[2px] mx-auto my-[3px] rounded-full bg-[var(--text)] transition-all duration-200"></span>
+        </button>
+
+        <a class="nav-cta hidden sm:inline-flex items-center justify-center gap-2 rounded-full px-4 py-3 sm:px-5 sm:py-3.5 font-bold bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] text-[#02120a] shadow-[var(--glow)] transition-transform duration-200 hover:-translate-y-0.5 text-sm sm:text-base" href="#contact">
+          <i class="fas fa-lock"></i> Secure Contact
+        </a>
+      </div>
     </nav>
-   <a href="https://www.facebook.com/toufirahmed.momin/" class="header-btn" target="_blank">Learn More</a>
-    <div class="menu-toggle" id="mobile-menu">&#9776;</div>
-  </div>
-</header>
+  </header>
 
+  <main>
+    <section class="section py-24 lg:py-28 relative reveal" id="hero">
+      <canvas id="matrixCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-20"></canvas>
+      <div class="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] items-center gap-6 lg:gap-8">
+        <div class="hero-content">
+          <p class="eyebrow font-mono text-sm font-extrabold tracking-[0.16em] uppercase mb-4 text-[var(--accent)] [text-shadow:var(--glow)]">
+            <i class="fas fa-circle text-[8px] mr-2 align-middle text-[var(--accent)]"></i>
+            CYBER PROFILE // ACTIVE_NODE
+          </p>
+          <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-extrabold tracking-[-0.06em] leading-[1.02] max-w-[12ch] glitch-text" data-text="Hi, I'm Toufik Ahmed Momin.">Hi, I'm Toufik Ahmed Momin.</h1>
+          <p class="text-[var(--muted)] max-w-[60ch] mt-5 text-base sm:text-lg leading-relaxed">
+            A CSE Graduate from Southeast University, Undergraduate Researcher, and Web Developer. I specialize in breaking down web layers to engineer secure systems and exploring the depths of vulnerability research and ethical hacking.
+          </p>
 
-    <!-- <section class="hero">
-    <div class="hero-text">
-        <br>
-        <br>
-        <br>
-        <br>
-        <h1><span class="font-ux-design">UX design</span> & digital <br>accessibility</h1>
-        <p>Hi, I’m Tamara Sredojevic. I’m a UX designer specialising in accessibility.</p>
-        <br>
-        <br>
-        <div class="info">
-            <div class="h1">
-                <strong class="font-right-now">Right now</strong><br/>
-                <br>
-                <div class="p1" span>UX designer & accessibility lead</span>
-            </div>
-            <br>
-            <br>
-            <a href="#" class="btn-dark">About me</a> 
-        </div>
-        
-        <div>
-            <strong class="font-location">Location</strong><br/>
-            <br>
-            <span class="font-bangladesh">Bangladesh (Remote)</span>
-        </div>
-    </div>
-    </section> -->
-
-    <!-- <section class="highlight">
-        <h2>Good design includes everyone</h2>
-        <p>I chat with users to understand how they use the web. Their stories help improve accessibility beyond compliance.</p>
-        <a href="#" class="btn-dark">Read their stories</a>
-    </section> -->
-
-<!-- HERO SECTION -->
- <section class="hero-section" id="hero-section">
-        <div class="hero-container">
-            <!-- Left side content -->
-            <!-- <div class="hero-text">
-                <p class="subtitle">HELLO</p>
-                <h1 class="title">I'm Toufik Ahmed Momin <br> <span class="highlight">Web Designer.</span></h1>
-                <p class="description">
-                    A personal portfolio is a collection of your work, achievements, and skills that highlights your abilities and professional growth. It serves as
-                </p>
-                <a href="#" class="portfolio-button">
-                    View Portfolio <span class="arrow">&rarr;</span>
-                </a>
-            </div> -->
-
-            <div class="container mx-auto px-4">
-                <!-- Hero text er container -->
-                <div class="hero-text">
-                    
-                    <!-- Subtitle (HELLO) -->
-                    <p class="subtitle font-syne text-sm md:text-base font-semibold tracking-widest text-orange-500 uppercase animated-text">
-                        HELLO
-                    </p>
-                    
-                    <!-- Main Title (Naam ebong Designation) -->
-                    <h1 class="title font-syne text-4xl md:text-6xl font-extrabold my-4 animated-text" style="transition-delay: 0.2s;">
-                        I'm Toufik Ahmed Momin <br> 
-                        <!-- Designation gulo ekhane type hobe -->
-                        <span id="typed-designation" class="highlight text-orange-500"></span><span class="typing-cursor"></span>
-                    </h1>
-                    
-                    <!-- Description Text -->
-                    <p class="description max-w-xl text-base md:text-lg text-gray-600 animated-text" style="transition-delay: 0.4s;">
-                        A personal portfolio is a collection of your work, achievements, and skills that highlights your abilities and professional growth.
-                    </p>
-                    
-                    <!-- Portfolio Button -->
-                    <a href="Portfolio/index1.html" class="portfolio-button animated-text" style="transition-delay: 0.6s;" target="_blank">
-    View Portfolio <span class="arrow">&rarr;</span>
-</a>
-                </div>
-            </div>
-
-           <!-- Right side image -->
-            <div class="hero-image-wrapper">
-                <!-- Text now matches the new image exactly -->
-                <div class="background-text top">WEB DESIGNER</div>
-                <img src="ToufikM.png" alt="Jane Cooper, Web Designer" class="main-image"
-                     onerror="this.onerror=null;this.src='https://placehold.co/450x550/f0f0f0/333?text=Image+Not+Found';">
-                <div class="background-text bottom">WEB DESIGNER</div>
-            </div>
-        </div>
-    </section>
-<!-- HERO SECTION -->
-
-
-<!-- EXPERIENCE SECTION -->
-
-
-<section class="experience-wrapper">
-    <div class="experience-card">
-        <div class="experience-content">
-            <span class="experience-years">05</span>
-            <span class="experience-text">Years Of Experience</span>
-        </div>
-        <p class="experience-description">
-            Business consulting consultants provide expert advice and guide businesses to help them their performance efficiency.
-        </p>
-    </div>
-
-    <div class="services-grid">
-        <div class="service-card">
-            <div class="service-icon">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path fill="#ff3a5c" d="M468 64C487.2 64 505.6 71.6 519.1 85.2L554.8 120.9C568.4 134.4 576 152.8 576 172C576 191.2 568.4 209.6 554.8 223.1L509.9 268L372 130.1L416.9 85.2C430.4 71.6 448.8 64 468 64zM122.9 379.1L338.1 164L476 301.9L260.9 517.1C250.2 527.8 236.8 535.6 222.2 539.7L94.4 575.1C86.1 577.4 77.1 575.1 71 568.9C64.9 562.7 62.5 553.8 64.8 545.5L100.4 417.8C104.5 403.2 112.2 389.9 123 379.1zM289.4 144.8L144.8 289.4L75.7 220.3C60.1 204.7 60.1 179.4 75.7 163.7L163.7 75.7C179.3 60.1 204.6 60.1 220.3 75.7L226.2 81.6L169.9 137.9C162.1 145.7 162.1 158.4 169.9 166.2C177.7 174 190.4 174 198.2 166.2L254.5 109.9L289.4 144.8zM495.2 350.6L530.1 385.5L473.8 441.8C466 449.6 466 462.3 473.8 470.1C481.6 477.9 494.3 477.9 502.1 470.1L558.4 413.8L564.3 419.7C579.9 435.3 579.9 460.6 564.3 476.3L476.3 564.3C460.7 579.9 435.4 579.9 419.7 564.3L350.6 495.2L495.2 350.6z"/></svg>
-            </div>
-            <h3>Web Design</h3>
-            <p>12 Projects</p>
-        </div>
-
-        <div class="service-card">
-            <div class="service-icon">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path fill="#ff3a5c" d="M296 200L296 152L344 152L344 200L296 200zM288 96C261.5 96 240 117.5 240 144L240 148L121.6 148C111.2 126.7 89.3 112 64 112C28.7 112 0 140.7 0 176C0 211.3 28.7 240 64 240C89.3 240 111.2 225.3 121.6 204L188.5 204C129.6 243.6 89.6 309 84.5 384L80 384C53.5 384 32 405.5 32 432L32 496C32 522.5 53.5 544 80 544L144 544C170.5 544 192 522.5 192 496L192 432C192 405.5 170.5 384 144 384L140.7 384C146.6 317 189.2 260.6 248.2 234.9C256.8 247.6 271.4 256 288 256L352 256C368.6 256 383.1 247.6 391.8 234.9C450.8 260.6 493.4 317 499.3 384L496 384C469.5 384 448 405.5 448 432L448 496C448 522.5 469.5 544 496 544L560 544C586.5 544 608 522.5 608 496L608 432C608 405.5 586.5 384 560 384L555.5 384C550.5 309 510.4 243.6 451.5 204L518.4 204C528.8 225.3 550.7 240 576 240C611.3 240 640 211.3 640 176C640 140.7 611.3 112 576 112C550.7 112 528.8 126.7 518.4 148L400 148L400 144C400 117.5 378.5 96 352 96L288 96zM88 440L136 440L136 488L88 488L88 440zM504 488L504 440L552 440L552 488L504 488z"/></svg>
-            </div>
-            <h3>Ui/Ux Design</h3>
-            <p>24 Projects</p>
-        </div>
-
-        <div class="service-card">
-            <div class="service-icon">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path fill="#ff3a5c" d="M505 122.9L517.1 135C526.5 144.4 526.5 159.6 517.1 168.9L488 198.1L441.9 152L471 122.9C480.4 113.5 495.6 113.5 504.9 122.9zM273.8 320.2L408 185.9L454.1 232L319.8 366.2C316.9 369.1 313.3 371.2 309.4 372.3L250.9 389L267.6 330.5C268.7 326.6 270.8 323 273.7 320.1zM437.1 89L239.8 286.2C231.1 294.9 224.8 305.6 221.5 317.3L192.9 417.3C190.5 425.7 192.8 434.7 199 440.9C205.2 447.1 214.2 449.4 222.6 447L322.6 418.4C334.4 415 345.1 408.7 353.7 400.1L551 202.9C579.1 174.8 579.1 129.2 551 101.1L538.9 89C510.8 60.9 465.2 60.9 437.1 89zM152 128C103.4 128 64 167.4 64 216L64 488C64 536.6 103.4 576 152 576L424 576C472.6 576 512 536.6 512 488L512 376C512 362.7 501.3 352 488 352C474.7 352 464 362.7 464 376L464 488C464 510.1 446.1 528 424 528L152 528C129.9 528 112 510.1 112 488L112 216C112 193.9 129.9 176 152 176L264 176C277.3 176 288 165.3 288 152C288 138.7 277.3 128 264 128L152 128z"/></svg>
-            </div>
-            <h3>Web Research</h3>
-            <p>15 Projects</p>
-        </div>
-
-        <div class="service-card">
-            <div class="service-icon">
-<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="red"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M10.49 2.23006L5.50003 4.10005C4.35003 4.53005 3.41003 5.89004 3.41003 7.12004V14.55C3.41003 15.73 4.19005 17.28 5.14005 17.99L9.44003 21.2001C10.85 22.2601 13.17 22.2601 14.58 21.2001L18.88 17.99C19.83 17.28 20.61 15.73 20.61 14.55V7.12004C20.61 5.89004 19.67 4.53005 18.52 4.10005L13.53 2.23006C12.68 1.92006 11.32 1.92006 10.49 2.23006Z" stroke="#E2495B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M12.0001 10.92C11.9601 10.92 11.9101 10.92 11.8701 10.92C10.9301 10.89 10.1801 10.11 10.1801 9.16003C10.1801 8.19003 10.9701 7.40002 11.9401 7.40002C12.9101 7.40002 13.7001 8.19003 13.7001 9.16003C13.6901 10.12 12.9401 10.89 12.0001 10.92Z" stroke="#E2495B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M10.01 13.72C9.05004 14.36 9.05004 15.41 10.01 16.05C11.1 16.78 12.89 16.78 13.98 16.05C14.94 15.41 14.94 14.36 13.98 13.72C12.9 12.99 11.11 12.99 10.01 13.72Z" stroke="#E2495B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>            </div>
-            <h3>Cyber Security</h3>
-            <p>08 Projects</p>
-        </div>
-    </div>
-</section>
-
-<!-- /EXPERIENCE SECTION -->
-
-
-<!-- EDUCATION SECTION -->
-
-<section class="experience-section" id="experience-section">
-        <div class="section-header">
-            <p class="section-subtitle">EDUCATION & EXPERIENCE</p>
-            <h2 class="section-title">Empowering Creativity through</h2>
-            <p class="section-description">
-                Business consulting consultants provide expert advice and guide businesses to help them improve their performance, efficiency, and organizational
-            </p>
-        </div>
-
-        <div class="education-header">
-            <h3>Education</h3>
-            <div class="line"></div>
-        </div>
-
-        <div class="experience-grid">
-            <div class="experience-card">
-                <h4>BSc in CSE | Southeast University</h4>
-                <p class="date">2022-2026</p>
-                <p class="description">
-                Currently pursuing a Bachelor’s degree in Computer Science & Engineering with a strong foundation in programming, data structures, databases, and software development.                </p>
-            </div>
-
-            <div class="experience-card">
-                <h4>General Member – Center for Cyber Security</h4>
-                <p class="date">2025-present</p>
-                <p class="description">
-                Actively involved in cybersecurity awareness programs, workshops, and hands-on learning activities related to ethical hacking and network security.                </p>
-            </div>
-
-            <div class="experience-card">
-                <h4>IT Intern – SEU IT Department</h4>
-                <p class="date">2025-2025</p>
-                <p class="description">
-                Worked on basic system maintenance, software installation, and troubleshooting, while assisting in network and hardware support tasks.                </p>
-            </div>
-
-            <div class="experience-card">
-                <h4>Freelancer – Fiverr & Upwork</h4>
-                <p class="date">2020-2025</p>
-                <p class="description">
-                Worked as a freelance Graphic Designer and Digital Marketer, providing services in social media design, branding, content creation, and online marketing for global clients.                </p>
-            </div>
-        </div>
-    </section>
-
-
-<!-- EDUCATION SECTION -->
-
-
-
-
-<!-- ABOUT SECTION -->
-
-    <!-- <div class="orido_tm_section" id="about"> 
-    <div class="orido_tm_about">
-        <div class="about_in">
-            <div class="left">
-                <div class="box">
-                    <h3 class="year">12</h3>
-                    <span class="experience">Years of Experience</span>
-                    <h3 class="name">Toufik </h3>
-                </div>
-            </div>
-            <div class="right">
-                <span class="element">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="86" height="84" viewBox="0 0 86 84" fill="none" class="svg replaced-svg">
-                        <path d="M69.0582 4.99535C65.3229 5.61907 55.8542 10.8508 56.4184 19.5008M56.4184 19.5008C56.5793 21.9679 56.8094 25.1691 59.6334 27.5088C62.587 29.9561 68.4982 24.1091 56.4184 19.5008ZM56.4184 19.5008C49.582 17.0957 34.9948 15.9707 31.3373 30.7119C29.092 42.3255 34.8382 56.3213 37.9206 65.5494C30.8166 54.4724 12.9204 41.5234 3.33571 40.3222" stroke="#FED546" stroke-width="3"></path>
-                        <path d="M67.8098 9.30162L68.8675 4.76205L64.3162 3.75612L64.6426 2.35513L70.5986 3.67151L69.2144 9.61209L67.8098 9.30162Z" fill="#FED546"></path>
-                        <path d="M26.009 78.4559C26.089 77.1822 26.6883 73.8048 28.4447 70.4841" stroke="#FED546" stroke-width="3"></path>
-                        <path d="M4.8413 78.3261C8.24607 74.6684 16.8723 66.8695 24.1393 64.9358" stroke="#FED546" stroke-width="3"></path>
-                        <path d="M55.3976 5.34016C53.6747 5.2429 50.2912 8.86138 51.3227 12.4565" stroke="#FED546" stroke-width="3"></path>
-                    </svg>
-                </span>
-                <div class="orido_tm_main_title">
-                    <h3><span>About Me</span></h3>
-                </div>
-                <div class="text">
-                    <p>With 12 years experience as a professional Web developer, I have acquired the skills and knowledge necessary to make your project a success. I enjoy every step of the design process, from discussion and collaboration.</p>
-                </div>
-                <div class="short">
-                    <div class="orido_tm_boxed_button">
-                        <a href="img/cv/1.jpg" download="">Download CV 
-                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="24" viewBox="0 0 25 24" fill="none" class="svg replaced-svg">
-                                <path d="M15.25 22.7502H9.25C3.82 22.7502 1.5 20.4302 1.5 15.0002V9.00024C1.5 3.57024 3.82 1.25024 9.25 1.25024H14.25C14.66 1.25024 15 1.59024 15 2.00024C15 2.41024 14.66 2.75024 14.25 2.75024H9.25C4.64 2.75024 3 4.39024 3 9.00024V15.0002C3 19.6102 4.64 21.2502 9.25 21.2502H15.25C19.86 21.2502 21.5 19.6102 21.5 15.0002V10.0002C21.5 9.59024 21.84 9.25024 22.25 9.25024C22.66 9.25024 23 9.59024 23 10.0002V15.0002C23 20.4302 20.68 22.7502 15.25 22.7502Z" fill="#12141D"></path>
-                                <path d="M22.25 10.7502H18.25C14.83 10.7502 13.5 9.42023 13.5 6.00023V2.00023C13.5 1.70023 13.68 1.42023 13.96 1.31023C14.24 1.19023 14.56 1.26023 14.78 1.47023L22.78 9.47023C22.99 9.68023 23.06 10.0102 22.94 10.2902C22.82 10.5702 22.55 10.7502 22.25 10.7502ZM15 3.81023V6.00023C15 8.58023 15.67 9.25023 18.25 9.25023H20.44L15 3.81023Z" fill="#12141D"></path>
-                                <path d="M13.25 13.7502H7.25C6.84 13.7502 6.5 13.4102 6.5 13.0002C6.5 12.5902 6.84 12.2502 7.25 12.2502H13.25C13.66 12.2502 14 12.5902 14 13.0002C14 13.4102 13.66 13.7502 13.25 13.7502Z" fill="#12141D"></path>
-                                <path d="M11.25 17.7502H7.25C6.84 17.7502 6.5 17.4102 6.5 17.0002C6.5 16.5902 6.84 16.2502 7.25 16.2502H11.25C11.66 16.2502 12 16.5902 12 17.0002C12 17.4102 11.66 17.7502 11.25 17.7502Z" fill="#12141D"></path>
-                            </svg>
-                        </a>
-                    </div>
-                    <img class="" src="img/signature.png" alt="">
-                </div>
-            </div>
-        </div>
-    </div>
-</div> -->
-
-<!-- /ABOUT SECTION -->
-
-
-
-<!-- blog SECTION -->
- 
-        <!-- <div class="orido_tm_modalbox">
-            <div class="box_inner">
-                <div class="close"><a href="#"><i class="icon-cancel"></i></a></div>
-                <div class="description_wrap"></div>
-            </div>
-        </div> -->
-<div class="blog-wrapper">
-    <div class="orido_tm_section" id="blog">
-     <div class="orido_tm_news">
-          <div class="container">
-                <div class="orido_tm_main_title">
-                     <h3><span>From my<br />blog post</span></h3>
-                </div>
-                <div class="news_list">
-                     <ul>
-                          <li>
-                                <div class="list_inner">
-                                     <div class="left">
-                                          <div class="metabox">
-                                                <ul>
-                                                     <li>
-                                                          <span><a class="text-main-color transition-all duration-300" href="#">Toufik Ahmed</a></span>
-                                                     </li>
-                                                     <li>
-                                                          <span>27 July, 2025</span>
-                                                     </li>
-                                                </ul>
-                                          </div>
-                                          <div class="title">
-                                                <h3><a href="#">From CSE Student to Tech Explorer: My Journey So Far</a></h3>
-                                          </div>
-                                          <div class="orido_tm_simple_button">
-                                                <a class="line_effect" href="#">Read More </a>
-                                          </div>
-                                     </div>
-                                     <div class="right">
-                                          <img class="relative opacity-0 min-w-full" src="img/thumbs/24-20.jpg" alt="CSE Student journey thumbnail" />
-                                          <div class="main" data-img-url="img/news/1.jpg" role="img" aria-label="Image for CSE Student journey blog post"></div>
-                                          <a class="orido_tm_full_link" href="#" aria-label="Read full article: From CSE Student to Tech Explorer"></a>
-                                     </div>
-                                     
-                                     <div class="news_hidden_details">
-                                          <div class="news_popup_informations">
-                                                <div class="text">
-                                                     <p>I am currently pursuing my BSc in Computer Science & Engineering at Southeast University, where my passion for technology continues to grow every day. Through academic learning and hands-on practice, I have developed a strong interest in programming, networking, and cybersecurity.</p>
-                                                     <p>Alongside my studies, I actively participate in tech communities and practical learning opportunities. From university IT internships to freelancing on global platforms, my journey is all about learning, adapting, and building real-world skills that prepare me for a future career in the tech industry.</p>
-                                                </div>
-                                          </div>
-                                     </div>
-                                </div>
-                          </li>
-                          <li>
-                                <div class="list_inner">
-                                     <div class="left">
-                                          <div class="metabox">
-                                                <ul>
-                                                     <li>
-                                                          <span><a class="text-main-color transition-all duration-300" href="#">Toufik Ahmed</a></span>
-                                                     </li>
-                                                     <li>
-                                                          <span>20 November, 2025</span>
-                                                     </li>
-                                                </ul>
-                                          </div>
-                                          <div class="title">
-                                                <h3><a href="#">Learning Cybersecurity Beyond the Classroom</a></h3>
-                                          </div>
-                                          <div class="orido_tm_simple_button">
-                                                <a class="line_effect" href="#">Read More </a>
-                                          </div>
-                                     </div>
-                                     <div class="right">
-                                          <img class="relative opacity-0 min-w-full" src="img/thumbs/24-20.jpg" alt="Cybersecurity learning thumbnail" />
-                                          <div class="main" data-img-url="img/news/2.jpg" role="img" aria-label="Image for Cybersecurity learning blog post"></div>
-                                          <a class="orido_tm_full_link" href="#" aria-label="Read full article: Learning Cybersecurity Beyond the Classroom"></a>
-                                     </div>
-                                     <div class="news_hidden_details">
-                                          <div class="news_popup_informations">
-                                                <div class="text">
-                                                     <p>Cybersecurity is more than just a subject for me—it is an area of deep interest and continuous learning. As a General Member of the Center for Cyber Security, I engage in workshops, awareness programs, and hands-on activities related to ethical hacking and network security.</p>
-                                                     <p>Being part of a cybersecurity community has helped me understand real-world threats, defensive techniques, and the importance of digital safety. I believe that continuous practice and curiosity are key to becoming a skilled cybersecurity professional.</p>
-                                                </div>
-                                          </div>
-                                     </div>
-                                </div>
-                          </li>
-                          <li>
-                                <div class="list_inner">
-                                     <div class="left">
-                                          <div class="metabox">
-                                                <ul>
-                                                     <li>
-                                                          <span><a class="text-main-color transition-all duration-300" href="#">Toufik Ahmed</a></span>
-                                                     </li>
-                                                     <li>
-                                                          <span>30 October, 2025</span>
-                                                     </li>
-                                                </ul>
-                                          </div>
-                                          <div class="title">
-                                                <h3><a href="#">My Experience as a Southeast University IT Intern</a></h3>
-                                          </div>
-                                          <div class="orido_tm_simple_button">
-                                                <a class="line_effect" href="#">Read More </a>
-                                          </div>
-                                     </div>
-                                     <div class="right">
-                                          <img class="relative opacity-0 min-w-full" src="img/thumbs/24-20.jpg" alt="University IT internship thumbnail" />
-                                          <div class="main" data-img-url="img/news/3.jpg" role="img" aria-label="Image for IT internship blog post"></div>
-                                          <a class="orido_tm_full_link" href="#" aria-label="Read full article: My Experience as a University IT Intern"></a>
-                                     </div>
-                                     
-                                     <div class="news_hidden_details">
-                                          <div class="news_popup_informations">
-                                                <div class="text">
-                                                     <p>Working as an IT Intern at my university gave me valuable real-world exposure to technical support and system management. During my internship, I assisted with software installation, system troubleshooting, and basic network and hardware support.</p>
-                                                     <p>This experience strengthened my problem-solving skills and taught me how IT infrastructure works in an organizational environment. It also improved my communication skills by working closely with students, teachers, and IT staff.</p>
-                                                </div>
-                                          </div>
-                                     </div>
-                                </div>
-                          </li>
-                          <li>
-                                <div class="list_inner">
-                                     <div class="left">
-                                          <div class="metabox">
-                                                <ul>
-                                                     <li>
-                                                          <span><a class="text-main-color transition-all duration-300" href="#">Toufik Ahmed</a></span>
-                                                     </li>
-                                                     <li>
-                                                          <span>30 June, 2023</span>
-                                                     </li>
-                                                </ul>
-                                          </div>
-                                          <div class="title">
-                                                <h3><a href="#">Freelancing in Graphic Design & Digital Marketing</a></h3>
-                                          </div>
-                                          <div class="orido_tm_simple_button">
-                                                <a class="line_effect" href="#">Read More </a>
-                                          </div>
-                                     </div>
-                                     <div class="right">
-                                          <img class="relative opacity-0 min-w-full" src="img/thumbs/24-20.jpg" alt="Freelancing experience thumbnail" />
-                                          <div class="main" data-img-url="img/news/4.jpg" role="img" aria-label="Image for freelancing blog post"></div>
-                                          <a class="orido_tm_full_link" href="#" aria-label="Read full article: Freelancing in Graphic Design & Digital Marketing"></a>
-                                     </div>
-                                     
-                                     <div class="news_hidden_details">
-                                          <div class="news_popup_informations">
-                                                <div class="text">
-                                                     <p>Alongside my academic journey, I work as a freelancer on Fiverr and Upwork, providing Graphic Design and Digital Marketing services. My work includes social media design, branding, content creation, and online marketing strategies tailored to client needs.</p>
-                                                     <p>Freelancing has taught me time management, client communication, and the importance of delivering quality work on deadlines. Collaborating with international clients has helped me grow professionally and gain confidence in working in a competitive global marketplace.</p>
-                                                </div>
-                                          </div>
-                                     </div>
-                                </div>
-                          </li>
-                     </ul>
-                </div>
+          <div class="typing-line inline-flex items-center gap-2.5 mt-5 px-4 py-3 border border-line rounded-full bg-surface shadow-[var(--shadow)] font-mono text-sm flex-wrap">
+            <span class="text-[var(--muted)]"><i class="fas fa-terminal mr-1.5 text-[var(--accent)]"></i>ROLE:</span>
+            <span id="typingText" class="typing-text text-[var(--accent)] font-bold">Cyber Security Researcher</span>
+            <span class="typing-cursor w-2.5 h-[18px] bg-[var(--accent)] inline-block animate-[blink_1s_steps(1)_infinite] shadow-[var(--glow)]"></span>
           </div>
-     </div>
-</div>
 
-<!-- /blog SECTION --> 
+          <div class="flex flex-wrap gap-4 mt-8">
+            <a class="btn btn-primary inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 sm:px-7 sm:py-4 font-bold bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] text-[#02120a] shadow-[var(--glow)] transition-all duration-200 hover:-translate-y-1 text-sm sm:text-base" href="#">
+              <i class="fas fa-download"></i> Download CV
+            </a>
+            <a class="btn btn-secondary inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 sm:px-7 sm:py-4 font-bold border border-line bg-surface text-[var(--text)] transition-all duration-200 hover:-translate-y-1 text-sm sm:text-base" href="#research">
+              <i class="fas fa-eye"></i> View Matrix
+            </a>
+            <a class="btn btn-secondary inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 sm:px-7 sm:py-4 font-bold border border-line bg-surface text-[var(--text)] transition-all duration-200 hover:-translate-y-1 text-sm sm:text-base" href="#contact">
+              <i class="fas fa-terminal"></i> Terminal / Contact
+            </a>
+          </div>
 
-
-<!-- SERVICE SECTION -->
-
-<section class="services-section" id="services-section">
-    <div class="services-wrapper">
-        <div class="container">
-            <!-- Section Title -->
-            <div class="section-title">
-                <h2>Services<br>I Provide</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
+            <div class="p-4 rounded-[18px] bg-surface border border-line shadow-[var(--shadow)]">
+              <i class="fas fa-graduation-cap text-[var(--accent)] text-lg mb-1"></i>
+              <strong class="block text-sm sm:text-base">CSE</strong>
+              <span class="block text-[var(--muted)] text-xs sm:text-sm">Graduate @ SEU</span>
             </div>
-
-            <!-- Services List -->
-            <div class="services-list">
-                <ul>
-                    <!-- Service Item 1 -->
-                    <li class="service-item">
-                        <a href="#" class="service-link">
-                            <span class="service-number">01</span>
-                            <h3 class="service-name">Graphic Design</h3>
-                            <p class="service-description">I create eye-catching designs including logos, social media posts, banners, posters, and branding materials that help businesses build a strong visual identity.</p>
-                            <div class="service-arrow">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M5 19L19 5M19 5H12M19 5V12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </div>
-                        </a>
-                    </li>
-
-                    <!-- Service Item 2 -->
-                    <li class="service-item">
-                        <a href="#" class="service-link">
-                            <span class="service-number">02</span>
-                            <h3 class="service-name">Digital Marketing</h3>
-                            <p class="service-description">I provide digital marketing services such as social media marketing, content strategy, and online promotion to help brands grow their online presence and reach the right audience.</p>
-                            <div class="service-arrow">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M5 19L19 5M19 5H12M19 5V12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </div>
-                        </a>
-                    </li>
-
-                    <!-- Service Item 3 -->
-                    <li class="service-item">
-                        <a href="#" class="service-link">
-                            <span class="service-number">03</span>
-                            <h3 class="service-name">IT & Technical Support</h3>
-                            <p class="service-description">I offer basic IT support services including software installation, system troubleshooting, and hardware/network assistance based on my university IT internship experience.</p>
-                            <div class="service-arrow">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M5 19L19 5M19 5H12M19 5V12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </div>
-                        </a>
-                    </li>
-
-                    <!-- Service Item 4 -->
-                    <li class="service-item">
-                        <a href="#" class="service-link">
-                            <span class="service-number">04</span>
-                            <h3 class="service-name">Cybersecurity Basics & Awareness</h3>
-                            <p class="service-description">I assist with basic cybersecurity practices, including security awareness, ethical hacking fundamentals, and safe online usage guidelines to improve digital safety.</p>
-                            <div class="service-arrow">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M5 19L19 5M19 5H12M19 5V12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </div>
-                        </a>
-                    </li>
-                </ul>
+            <div class="p-4 rounded-[18px] bg-surface border border-line shadow-[var(--shadow)]">
+              <i class="fas fa-skull text-[var(--accent)] text-lg mb-1"></i>
+              <strong class="block text-sm sm:text-base">50+ Rooms</strong>
+              <span class="block text-[var(--muted)] text-xs sm:text-sm">TryHackMe Solved</span>
             </div>
+            <div class="p-4 rounded-[18px] bg-surface border border-line shadow-[var(--shadow)]">
+              <i class="fas fa-laptop-code text-[var(--accent)] text-lg mb-1"></i>
+              <strong class="block text-sm sm:text-base">IT Intern</strong>
+              <span class="block text-[var(--muted)] text-xs sm:text-sm">Web & Tech Support</span>
+            </div>
+          </div>
         </div>
-    </div>
-</section>
 
-
-<!-- /SERVICE SECTION -->
-
-
-
-
-<!-- old footer -->
-
-<section class="contact-call-to-action" id="contact-call-to-action">
-        <div class="contact-container">
-            <div class="profile-circle">
-                <p>welcome to <br> Toufik's Portfolio</p>
-            </div>
-            <div class="text-content">
-                <h1>Let's work together</h1>
-                <p>You can express yourself however you want and whenever you want, for free.</p> 
-                <p> You can customize a template or make your own.</p>
-            </div>
-           <button class="say-hello-button" id="sayHelloBtn">Say Hello <i class="fas fa-arrow-right"></i></button>
+        <div class="flex justify-center lg:justify-end">
+          <div class="hero-image-card w-full max-w-[460px] p-3 rounded-[28px] bg-gradient-to-b from-[rgba(57,255,136,0.16)] to-[rgba(0,212,255,0.08)] border border-line shadow-[var(--shadow)]">
+            <img src="ToufikM.png" alt="Toufik Ahmed Momin" class="w-full h-[320px] sm:h-[420px] lg:h-[620px] object-cover rounded-[22px]" />
+          </div>
         </div>
-</section>
+      </div>
+    </section>
 
-<!-- Popup/Modal Structure -->
-<div id="contactModal" class="modal-overlay hidden">
-    <div class="modal-content">
-        <!-- Close button for the modal -->
-        <button class="close-button">&times;</button>
-
-        <div class="modal-grid-container">
-            <!-- Left Section: Get in Touch (Text Content) -->
-            <div class="left-section">
-                <p class="subtitle">Get in Touch</p>
-                <h2 class="title">Elevate your brand <br>with Me</h2>
-                <p class="description">
-                    It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English.
-                </p>
-            </div>
-
-            <!-- Right Section: Contact Form -->
-            <div class="form-section">
-    <div class="input-grid">
-        <input type="text" id="contact-name" placeholder="Your Name" required>
-        <input type="text" id="contact-phone" placeholder="Phone Number">
-    </div>
-    <div class="input-grid">
-        <input type="email" id="contact-email" placeholder="Your Email" required>
-        <input type="text" id="contact-subject" placeholder="Subject">
-    </div>
-    <div>
-        <textarea id="contact-message" placeholder="Your Message" required></textarea>
-    </div>
-    
-    <button class="appointment-button" id="sendEmailBtn">
-        Appointment Now
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-    </button>
-    <p id="form-status" style="margin-top: 10px; font-size: 0.9rem; color: #666;"></p>
-</div>
+    <section class="section py-24 lg:py-28 relative reveal" id="about">
+      <div class="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start">
+        <div class="section-heading">
+          <p class="eyebrow font-mono text-sm font-extrabold tracking-[0.16em] uppercase mb-4 text-[var(--accent)] [text-shadow:var(--glow)]">
+            <i class="fas fa-circle text-[8px] mr-2 align-middle text-[var(--accent)]"></i>
+            ABOUT // IDENTITY
+          </p>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-[-0.06em] leading-[1.02] max-w-[15ch] mb-6">Bridging the gap between Secure Web Development and Threat Analysis.</h2>
+          <p class="text-[var(--muted)] max-w-[62ch] mb-4">
+            I am a Computer Science & Engineering (CSE) graduate from Southeast University with a primary dedication to cybersecurity research, data analysis, and modern web systems. My journey revolves around understanding attack surfaces, performing vulnerability assessments, and writing clean, reliable code.
+          </p>
+          <p class="text-[var(--muted)] max-w-[62ch]">
+            With practical technical experience from serving as an IT Intern at Southeast University, I have handled front-end engineering pipelines, website optimization, and infrastructure support tasks. I thrive in command-line environments and keep my offensive and defensive skills sharp through rigorous lab practices.
+          </p>
         </div>
-    </div>
-</div>
 
+        <div class="about-card p-6 sm:p-8 bg-surface border border-line rounded-[20px] shadow-[var(--shadow)]">
+          <h3 class="text-xl font-bold mb-4"><i class="fas fa-fingerprint text-[var(--accent)] mr-2"></i>Profile Snapshot</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="p-3.5 rounded-[16px] bg-[color-mix(in_srgb,var(--bg-soft)_85%,transparent)] border border-line">
+              <span class="block text-[var(--muted)] text-xs mb-1"><i class="fas fa-graduation-cap text-[var(--accent)] mr-1.5"></i>Education</span>
+              <strong class="text-sm">BSc in CSE</strong>
+            </div>
+            <div class="p-3.5 rounded-[16px] bg-[color-mix(in_srgb,var(--bg-soft)_85%,transparent)] border border-line">
+              <span class="block text-[var(--muted)] text-xs mb-1"><i class="fas fa-flask text-[var(--accent)] mr-1.5"></i>Core Lab</span>
+              <strong class="text-sm">Center for Cyber Security</strong>
+            </div>
+            <div class="p-3.5 rounded-[16px] bg-[color-mix(in_srgb,var(--bg-soft)_85%,transparent)] border border-line">
+              <span class="block text-[var(--muted)] text-xs mb-1"><i class="fas fa-users text-[var(--accent)] mr-1.5"></i>Affiliation</span>
+              <strong class="text-sm">Southeast Computer Club</strong>
+            </div>
+            <div class="p-3.5 rounded-[16px] bg-[color-mix(in_srgb,var(--bg-soft)_85%,transparent)] border border-line">
+              <span class="block text-[var(--muted)] text-xs mb-1"><i class="fas fa-paint-brush text-[var(--accent)] mr-1.5"></i>Freelance</span>
+              <strong class="text-sm">Digital Marketer & Designer</strong>
+            </div>
+          </div>
 
-<footer class="main-contact-footer">
-        <div class="footer-content">
-            <div class="contact-info">
-                <div class="contact-item">
-                    <p class="label">Call:</p>
-                    <p class="value">+880 1887971688</p>
+          <div class="flex flex-wrap gap-3 mt-5">
+            <span class="px-3 py-2 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs sm:text-sm shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)]"><i class="fas fa-bug text-[var(--accent)] mr-1.5"></i>Ethical Hacking</span>
+            <span class="px-3 py-2 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs sm:text-sm shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)]"><i class="fas fa-search text-[var(--accent)] mr-1.5"></i>Vulnerability Research</span>
+            <span class="px-3 py-2 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs sm:text-sm shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)]"><i class="fas fa-crosshairs text-[var(--accent)] mr-1.5"></i>Penetration Testing</span>
+            <span class="px-3 py-2 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs sm:text-sm shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)]"><i class="fas fa-network-wired text-[var(--accent)] mr-1.5"></i>Network Security</span>
+            <span class="px-3 py-2 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs sm:text-sm shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)]"><i class="fas fa-code text-[var(--accent)] mr-1.5"></i>Front-End Engineering</span>
+            <span class="px-3 py-2 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs sm:text-sm shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)]"><i class="fab fa-linux text-[var(--accent)] mr-1.5"></i>Linux Ecosystem</span>
+            <span class="px-3 py-2 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs sm:text-sm shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)]"><i class="fas fa-key text-[var(--accent)] mr-1.5"></i>Cryptography</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section py-24 lg:py-28 relative reveal" id="skills">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <p class="eyebrow font-mono text-sm font-extrabold tracking-[0.16em] uppercase mb-4 text-[var(--accent)] [text-shadow:var(--glow)]">
+            <i class="fas fa-circle text-[8px] mr-2 align-middle text-[var(--accent)]"></i>
+            SKILLS // DASHBOARD
+          </p>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.06em] leading-[1.02]">Core Technologies &amp; Cyber Toolkit</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <article class="dashboard-card p-6 sm:p-8 bg-surface border border-line rounded-[20px] shadow-[var(--shadow)] relative overflow-hidden before:absolute before:inset-0 before:bg-gradient-to-br before:from-[rgba(57,255,136,0.05)] before:to-transparent before:pointer-events-none">
+            <div class="dashboard-title mb-4">
+              <span class="dashboard-badge inline-flex items-center w-fit px-3 py-2 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-[10px] sm:text-xs tracking-[0.08em] uppercase font-mono"><i class="fas fa-code mr-1.5 text-[var(--accent)]"></i>WEB DEVELOPMENT</span>
+              <h3 class="mt-3 text-lg sm:text-xl font-bold">Engineering Frameworks</h3>
+            </div>
+            <div class="grid gap-4">
+              <div>
+                <div class="flex justify-between gap-4 mb-2 text-sm font-semibold"><span><i class="fab fa-html5 text-[var(--accent)] mr-1.5"></i>HTML5 / CSS3 / Bootstrap</span><span>95%</span></div>
+                <div class="h-2.5 bg-[rgba(255,255,255,0.06)] rounded-full overflow-hidden"><span class="block h-full rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] shadow-[var(--glow)]" style="width:95%"></span></div>
+              </div>
+              <div>
+                <div class="flex justify-between gap-4 mb-2 text-sm font-semibold"><span><i class="fab fa-js text-[var(--accent)] mr-1.5"></i>JavaScript (ES6+)</span><span>85%</span></div>
+                <div class="h-2.5 bg-[rgba(255,255,255,0.06)] rounded-full overflow-hidden"><span class="block h-full rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] shadow-[var(--glow)]" style="width:85%"></span></div>
+              </div>
+              <div>
+                <div class="flex justify-between gap-4 mb-2 text-sm font-semibold"><span><i class="fab fa-php text-[var(--accent)] mr-1.5"></i>PHP &amp; MySQL</span><span>80%</span></div>
+                <div class="h-2.5 bg-[rgba(255,255,255,0.06)] rounded-full overflow-hidden"><span class="block h-full rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] shadow-[var(--glow)]" style="width:80%"></span></div>
+              </div>
+              <div>
+                <div class="flex justify-between gap-4 mb-2 text-sm font-semibold"><span><i class="fab fa-wordpress text-[var(--accent)] mr-1.5"></i>WordPress &amp; Elementor</span><span>90%</span></div>
+                <div class="h-2.5 bg-[rgba(255,255,255,0.06)] rounded-full overflow-hidden"><span class="block h-full rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] shadow-[var(--glow)]" style="width:90%"></span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dashboard-card p-6 sm:p-8 bg-surface border border-line rounded-[20px] shadow-[var(--shadow)] relative overflow-hidden before:absolute before:inset-0 before:bg-gradient-to-br before:from-[rgba(0,212,255,0.05)] before:to-transparent before:pointer-events-none">
+            <div class="dashboard-title mb-4">
+              <span class="dashboard-badge inline-flex items-center w-fit px-3 py-2 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-[10px] sm:text-xs tracking-[0.08em] uppercase font-mono"><i class="fas fa-shield-halved mr-1.5 text-[var(--accent-2)]"></i>CYBER LAB SECURITY</span>
+              <h3 class="mt-3 text-lg sm:text-xl font-bold">Tools &amp; Domains</h3>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <span class="px-3 py-2 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs sm:text-sm shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)]"><i class="fab fa-python text-[var(--accent-2)] mr-1.5"></i>Python (Data &amp; Automation)</span>
+              <span class="px-3 py-2 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs sm:text-sm shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)]"><i class="fab fa-linux text-[var(--accent-2)] mr-1.5"></i>Kali Linux</span>
+              <span class="px-3 py-2 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs sm:text-sm shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)]"><i class="fas fa-network-wired text-[var(--accent-2)] mr-1.5"></i>Nmap &amp; Wireshark</span>
+              <span class="px-3 py-2 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs sm:text-sm shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)]"><i class="fas fa-skull text-[var(--accent-2)] mr-1.5"></i>Metasploit</span>
+              <span class="px-3 py-2 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs sm:text-sm shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)]"><i class="fas fa-bug text-[var(--accent-2)] mr-1.5"></i>Burp Suite (Web Sec)</span>
+              <span class="px-3 py-2 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs sm:text-sm shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)]"><i class="fas fa-search text-[var(--accent-2)] mr-1.5"></i>OSINT</span>
+              <span class="px-3 py-2 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs sm:text-sm shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)]"><i class="fas fa-flag text-[var(--accent-2)] mr-1.5"></i>CTF Problem Solving</span>
+              <span class="px-3 py-2 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs sm:text-sm shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)]"><i class="fas fa-server text-[var(--accent-2)] mr-1.5"></i>Network Configuration</span>
+              <span class="px-3 py-2 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs sm:text-sm shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)]"><i class="fas fa-chart-bar text-[var(--accent-2)] mr-1.5"></i>SIEM Log Analysis</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section py-24 lg:py-28 relative reveal" id="research">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <p class="eyebrow font-mono text-sm font-extrabold tracking-[0.16em] uppercase mb-4 text-[var(--accent)] [text-shadow:var(--glow)]">
+            <i class="fas fa-circle text-[8px] mr-2 align-middle text-[var(--accent)]"></i>
+            RESEARCH // REPOSITORIES
+          </p>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.06em] leading-[1.02]">Academic Papers and Functional Builds</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <article class="cyber-card rounded-[20px] bg-surface border border-line shadow-[var(--shadow)] overflow-hidden relative transition-all duration-250 hover:-translate-y-2 hover:border-[rgba(57,255,136,0.35)] hover:shadow-[0_0_0_1px_rgba(57,255,136,0.18),_0_18px_50px_rgba(0,0,0,0.40)] group">
+            <img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=1200&q=80" alt="H.265 Video Steganography Research" class="w-full h-[230px] object-cover" />
+            <div class="p-5">
+              <h3 class="text-lg font-bold mb-2">H.265/HEVC Video Steganography Research</h3>
+              <p class="text-[var(--muted)] text-sm mb-4">Undergraduate research focusing on transform unit decisions, DCT/DST residual coefficients, and uncovering gaps in data hiding protocols.</p>
+              <div class="flex flex-wrap gap-3 mb-4">
+                <span class="px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs"><i class="fas fa-eye-slash text-[var(--accent)] mr-1"></i>Steganography</span>
+                <span class="px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs"><i class="fas fa-video text-[var(--accent)] mr-1"></i>Video Codecs</span>
+                <span class="px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs"><i class="fas fa-scroll text-[var(--accent)] mr-1"></i>Research Paper</span>
+              </div>
+              <div class="flex gap-4">
+                <a href="#" class="text-[var(--accent-2)] font-bold text-sm hover:opacity-85 transition-opacity" target="_blank" rel="noreferrer"><i class="fas fa-file-lines mr-1.5"></i>Read Abstract</a>
+                <a href="#" class="text-[var(--accent-2)] font-bold text-sm hover:opacity-85 transition-opacity" target="_blank" rel="noreferrer"><i class="fas fa-book mr-1.5"></i>Documentation</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cyber-card rounded-[20px] bg-surface border border-line shadow-[var(--shadow)] overflow-hidden relative transition-all duration-250 hover:-translate-y-2 hover:border-[rgba(57,255,136,0.35)] hover:shadow-[0_0_0_1px_rgba(57,255,136,0.18),_0_18px_50px_rgba(0,0,0,0.40)] group">
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80" alt="TourbanBD Application Thumbnail" class="w-full h-[230px] object-cover" />
+            <div class="p-5">
+              <h3 class="text-lg font-bold mb-2">TourbanBD - Full Stack Travel Platform</h3>
+              <p class="text-[var(--muted)] text-sm mb-4">A comprehensive travel and tour platform built with HTML, CSS, JavaScript, PHP, and MySQL for secure form handling and data management.</p>
+              <div class="flex flex-wrap gap-3 mb-4">
+                <span class="px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs"><i class="fab fa-php text-[var(--accent)] mr-1"></i>PHP</span>
+                <span class="px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs"><i class="fas fa-database text-[var(--accent)] mr-1"></i>MySQL</span>
+                <span class="px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs"><i class="fab fa-js text-[var(--accent)] mr-1"></i>JavaScript</span>
+                <span class="px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs"><i class="fab fa-bootstrap text-[var(--accent)] mr-1"></i>Bootstrap</span>
+              </div>
+              <div class="flex gap-4">
+                <a href="#" class="text-[var(--accent-2)] font-bold text-sm hover:opacity-85 transition-opacity" target="_blank" rel="noreferrer"><i class="fab fa-github mr-1.5"></i>GitHub Repo</a>
+                <a href="#" class="text-[var(--accent-2)] font-bold text-sm hover:opacity-85 transition-opacity" target="_blank" rel="noreferrer"><i class="fas fa-external-link-alt mr-1.5"></i>Live Preview</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cyber-card rounded-[20px] bg-surface border border-line shadow-[var(--shadow)] overflow-hidden relative transition-all duration-250 hover:-translate-y-2 hover:border-[rgba(57,255,136,0.35)] hover:shadow-[0_0_0_1px_rgba(57,255,136,0.18),_0_18px_50px_rgba(0,0,0,0.40)] group">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="OpenGL bKash Logo Bird Rendering" class="w-full h-[230px] object-cover" />
+            <div class="p-5">
+              <h3 class="text-lg font-bold mb-2">bKash Logo Bird Geometric Model</h3>
+              <p class="text-[var(--muted)] text-sm mb-4">A graphics computer-aided rendering system built in C++ utilizing GLFW and GLEW libraries to construct precise geometric properties.</p>
+              <div class="flex flex-wrap gap-3 mb-4">
+                <span class="px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs"><i class="fas fa-code text-[var(--accent)] mr-1"></i>C++</span>
+                <span class="px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs"><i class="fas fa-cube text-[var(--accent)] mr-1"></i>OpenGL</span>
+                <span class="px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-xs"><i class="fas fa-layer-group text-[var(--accent)] mr-1"></i>GLFW / GLEW</span>
+              </div>
+              <div class="flex gap-4">
+                <a href="#" class="text-[var(--accent-2)] font-bold text-sm hover:opacity-85 transition-opacity" target="_blank" rel="noreferrer"><i class="fas fa-code-branch mr-1.5"></i>Source Code</a>
+                <a href="#" class="text-[var(--accent-2)] font-bold text-sm hover:opacity-85 transition-opacity" target="_blank" rel="noreferrer"><i class="fas fa-eye mr-1.5"></i>View Model</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section py-24 lg:py-28 relative reveal" id="blog">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <p class="eyebrow font-mono text-sm font-extrabold tracking-[0.16em] uppercase mb-4 text-[var(--accent)] [text-shadow:var(--glow)]">
+            <i class="fas fa-circle text-[8px] mr-2 align-middle text-[var(--accent)]"></i>
+            BLOG // WRITE-UPS
+          </p>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.06em] leading-[1.02]">Threat Intelligence &amp; Write-ups</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <article class="blog-card rounded-[20px] bg-surface border border-line shadow-[var(--shadow)] overflow-hidden transition-all duration-250 hover:-translate-y-1.5 hover:border-[rgba(57,255,136,0.30)]">
+            <img src="https://images.unsplash.com/photo-1526378722484-bd91ca387e72?auto=format&fit=crop&w=1200&q=80" alt="TryHackMe Walkthrough" class="w-full h-[230px] object-cover" />
+            <div class="p-5">
+              <span class="blog-tag inline-flex items-center px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-[10px] tracking-[0.08em] uppercase font-mono"><i class="fas fa-route text-[var(--accent)] mr-1"></i>Walkthrough</span>
+              <h3 class="text-lg font-bold mt-3 mb-2">Privilege Escalation Techniques in Linux Environments</h3>
+              <p class="text-[var(--muted)] text-sm mb-3">Deep dive into misconfigured cron jobs, SUID binaries, and exploiting kernel vulnerabilities based on TryHackMe challenges.</p>
+              <a href="#" class="text-[var(--accent-2)] font-bold text-sm hover:opacity-85 transition-opacity"><i class="fas fa-file-signature mr-1.5"></i>Read Intel Write-up</a>
+            </div>
+          </article>
+
+          <article class="blog-card rounded-[20px] bg-surface border border-line shadow-[var(--shadow)] overflow-hidden transition-all duration-250 hover:-translate-y-1.5 hover:border-[rgba(57,255,136,0.30)]">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="Web Exploitation" class="w-full h-[230px] object-cover" />
+            <div class="p-5">
+              <span class="blog-tag inline-flex items-center px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-[10px] tracking-[0.08em] uppercase font-mono"><i class="fas fa-globe text-[var(--accent)] mr-1"></i>Web Security</span>
+              <h3 class="text-lg font-bold mt-3 mb-2">Analyzing OWASP Top 10: Broken Authentication Patterns</h3>
+              <p class="text-[var(--muted)] text-sm mb-3">Understanding how poor session token management leads to account takeovers and how to prevent it during active web development.</p>
+              <a href="#" class="text-[var(--accent-2)] font-bold text-sm hover:opacity-85 transition-opacity"><i class="fas fa-file-signature mr-1.5"></i>Read Intel Write-up</a>
+            </div>
+          </article>
+
+          <article class="blog-card rounded-[20px] bg-surface border border-line shadow-[var(--shadow)] overflow-hidden transition-all duration-250 hover:-translate-y-1.5 hover:border-[rgba(57,255,136,0.30)]">
+            <img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=1200&q=80" alt="SIEM Analytics" class="w-full h-[230px] object-cover" />
+            <div class="p-5">
+              <span class="blog-tag inline-flex items-center px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-[10px] tracking-[0.08em] uppercase font-mono"><i class="fas fa-shield text-[var(--accent)] mr-1"></i>Blue Teaming</span>
+              <h3 class="text-lg font-bold mt-3 mb-2">SIEM Logs &amp; Incident Response Basics</h3>
+              <p class="text-[var(--muted)] text-sm mb-3">An introduction to log correlations, tracking false positives, and capturing anomalous behavior through simulated server incidents.</p>
+              <a href="#" class="text-[var(--accent-2)] font-bold text-sm hover:opacity-85 transition-opacity"><i class="fas fa-file-signature mr-1.5"></i>Read Intel Write-up</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section py-24 lg:py-28 relative reveal" id="testimonials">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <p class="eyebrow font-mono text-sm font-extrabold tracking-[0.16em] uppercase mb-4 text-[var(--accent)] [text-shadow:var(--glow)]">
+            <i class="fas fa-circle text-[8px] mr-2 align-middle text-[var(--accent)]"></i>
+            PEER SIGNALS // FEEDBACK
+          </p>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.06em] leading-[1.02]">Endorsements &amp; Technical Commendations</h2>
+        </div>
+
+        <div class="max-w-[940px] mx-auto">
+          <div class="testimonial-frame relative min-h-[340px] sm:min-h-[420px] bg-surface border border-line rounded-[20px] shadow-[var(--shadow)] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=80" alt="" class="testimonial-bg absolute inset-0 w-full h-full object-cover saturate-[0.85] contrast-[0.95]" />
+            <div class="testimonial-overlay absolute inset-0 bg-gradient-to-br from-[rgba(5,8,22,0.90)] to-[rgba(5,8,22,0.52)]"></div>
+            <article class="testimonial-card absolute inset-0 grid content-center gap-4 p-6 sm:p-8 lg:p-12" id="testimonialCard" aria-live="polite"></article>
+          </div>
+
+          <div class="flex items-center justify-center gap-4 mt-4">
+            <button class="testimonial-btn w-12 h-12 rounded-full border border-line bg-surface text-[var(--text)] cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:border-[rgba(57,255,136,0.30)]" id="testimonialPrev" type="button" aria-label="Previous signal"><i class="fas fa-chevron-left"></i></button>
+            <div class="testimonial-dots flex gap-2.5" id="testimonialDots" aria-label="Signal navigation"></div>
+            <button class="testimonial-btn w-12 h-12 rounded-full border border-line bg-surface text-[var(--text)] cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:border-[rgba(57,255,136,0.30)]" id="testimonialNext" type="button" aria-label="Next signal"><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section py-24 lg:py-28 relative reveal" id="experience">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <p class="eyebrow font-mono text-sm font-extrabold tracking-[0.16em] uppercase mb-4 text-[var(--accent)] [text-shadow:var(--glow)]">
+            <i class="fas fa-circle text-[8px] mr-2 align-middle text-[var(--accent)]"></i>
+            TIMELINE // VERIFIED PATH
+          </p>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.06em] leading-[1.02]">Professional History &amp; Academic Records</h2>
+        </div>
+
+        <div class="timeline relative max-w-[900px] mx-auto">
+          <div class="timeline-item grid grid-cols-[110px_1fr] gap-5 items-start">
+            <span class="timeline-date text-[var(--accent)] font-mono font-bold pt-4 text-sm">Sep 2025 - Present</span>
+            <div class="timeline-content p-4 sm:p-5 bg-surface border border-line rounded-[20px] shadow-[var(--shadow)] transition-all duration-250 hover:-translate-y-1">
+              <h3 class="text-base sm:text-lg font-bold mb-2"><i class="fas fa-shield-halved text-[var(--accent)] mr-2"></i>General Member — Center for Cyber Security (SEU)</h3>
+              <p class="text-[var(--muted)] text-sm">Engaging in advanced cybersecurity seminars, workshops, and lab operations. Actively designing simulated penetration tests and network attack-defense routines.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item grid grid-cols-[110px_1fr] gap-5 items-start">
+            <span class="timeline-date text-[var(--accent)] font-mono font-bold pt-4 text-sm">June 2025 - Nov 2025</span>
+            <div class="timeline-content p-4 sm:p-5 bg-surface border border-line rounded-[20px] shadow-[var(--shadow)] transition-all duration-250 hover:-translate-y-1">
+              <h3 class="text-base sm:text-lg font-bold mb-2"><i class="fas fa-laptop-code text-[var(--accent)] mr-2"></i>IT Intern (Web Development &amp; Support) — Southeast University</h3>
+              <p class="text-[var(--muted)] text-sm">Contributed directly to web asset updates, troubleshooting official university domains, installing operating systems, and resolving secure networking configurations for internal departments.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item grid grid-cols-[110px_1fr] gap-5 items-start">
+            <span class="timeline-date text-[var(--accent)] font-mono font-bold pt-4 text-sm">2022 - 2026</span>
+            <div class="timeline-content p-4 sm:p-5 bg-surface border border-line rounded-[20px] shadow-[var(--shadow)] transition-all duration-250 hover:-translate-y-1">
+              <h3 class="text-base sm:text-lg font-bold mb-2"><i class="fas fa-users text-[var(--accent)] mr-2"></i>Executive Member — Southeast Computer Club (SCC)</h3>
+              <p class="text-[var(--muted)] text-sm">Supported the management team in launching tech workshops, coding meetups, and coordinate hackathons to foster university student engagement.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item grid grid-cols-[110px_1fr] gap-5 items-start">
+            <span class="timeline-date text-[var(--accent)] font-mono font-bold pt-4 text-sm">2022 - 2026</span>
+            <div class="timeline-content p-4 sm:p-5 bg-surface border border-line rounded-[20px] shadow-[var(--shadow)] transition-all duration-250 hover:-translate-y-1">
+              <h3 class="text-base sm:text-lg font-bold mb-2"><i class="fas fa-graduation-cap text-[var(--accent)] mr-2"></i>BSc in Computer Science &amp; Engineering — Southeast University</h3>
+              <p class="text-[var(--muted)] text-sm">Deep-dive research into algorithms, core network safety frameworks, data analysis infrastructures, database systems, and cryptography implementations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section py-24 lg:py-28 relative reveal" id="certifications">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <p class="eyebrow font-mono text-sm font-extrabold tracking-[0.16em] uppercase mb-4 text-[var(--accent)] [text-shadow:var(--glow)]">
+            <i class="fas fa-circle text-[8px] mr-2 align-middle text-[var(--accent)]"></i>
+            CERTIFICATIONS // VAULT
+          </p>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.06em] leading-[1.02]">Verified Industry Credentials</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <article class="cert-card cyber-card rounded-[20px] bg-surface border border-line shadow-[var(--shadow)] p-3.5 sm:p-4 transition-all duration-250 hover:-translate-y-2 hover:border-[rgba(57,255,136,0.35)]">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="TryHackMe Badge" class="cert-cover w-full h-[170px] sm:h-[220px] object-cover rounded-[18px]" />
+            <div class="pt-4 px-1 pb-2">
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <div class="cert-logo w-[54px] h-[54px] rounded-[16px] inline-flex items-center justify-center border border-line bg-gradient-to-br from-[rgba(57,255,136,0.12)] to-[rgba(0,212,255,0.12)] text-[var(--accent)] font-mono font-extrabold shadow-[var(--glow)] flex-shrink-0 text-sm">THM</div>
+                <span class="cert-status inline-flex items-center px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-[11px] tracking-[0.08em] uppercase font-mono text-[var(--accent)]"><i class="fas fa-trophy mr-1"></i>Ranked 2nd</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold">TryHackMe Bronze League Badge</h3>
+              <p class="text-[var(--muted)] text-sm">TryHackMe Ethical Hacking Platform</p>
+              <p class="text-[var(--muted)] text-xs mt-1">Gained hands-on exploitation, active pentesting, and 50+ lab room completions.</p>
+              <a class="verify-link inline-flex mt-3 text-[var(--accent-2)] font-bold text-sm" href="https://www.linkedin.com/in/toufik-ahmed-seu61" target="_blank" rel="noreferrer"><i class="fas fa-external-link-alt mr-1.5"></i>Verify Credential</a>
+            </div>
+          </article>
+
+          <article class="cert-card cyber-card rounded-[20px] bg-surface border border-line shadow-[var(--shadow)] p-3.5 sm:p-4 transition-all duration-250 hover:-translate-y-2 hover:border-[rgba(57,255,136,0.35)]">
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80" alt="Google Cloud Badge" class="cert-cover w-full h-[170px] sm:h-[220px] object-cover rounded-[18px]" />
+            <div class="pt-4 px-1 pb-2">
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <div class="cert-logo w-[54px] h-[54px] rounded-[16px] inline-flex items-center justify-center border border-line bg-gradient-to-br from-[rgba(57,255,136,0.12)] to-[rgba(0,212,255,0.12)] text-[var(--accent)] font-mono font-extrabold shadow-[var(--glow)] flex-shrink-0 text-sm">G</div>
+                <span class="cert-status inline-flex items-center px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-[11px] tracking-[0.08em] uppercase font-mono text-[var(--accent)]"><i class="fas fa-layer-group mr-1"></i>Badge Bundle</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold">Google Machine Learning Badges</h3>
+              <p class="text-[var(--muted)] text-sm">Google Cloud Skills Boost</p>
+              <p class="text-[var(--muted)] text-xs mt-1">Validation in fundamental machine learning frameworks, modeling algorithms, and data structures.</p>
+              <a class="verify-link inline-flex mt-3 text-[var(--accent-2)] font-bold text-sm" href="https://www.linkedin.com/in/toufik-ahmed-seu61" target="_blank" rel="noreferrer"><i class="fas fa-external-link-alt mr-1.5"></i>Verify Credential</a>
+            </div>
+          </article>
+
+          <article class="cert-card cyber-card rounded-[20px] bg-surface border border-line shadow-[var(--shadow)] p-3.5 sm:p-4 transition-all duration-250 hover:-translate-y-2 hover:border-[rgba(57,255,136,0.35)]">
+            <img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=1200&q=80" alt="IBM AI Certificate" class="cert-cover w-full h-[170px] sm:h-[220px] object-cover rounded-[18px]" />
+            <div class="pt-4 px-1 pb-2">
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <div class="cert-logo w-[54px] h-[54px] rounded-[16px] inline-flex items-center justify-center border border-line bg-gradient-to-br from-[rgba(57,255,136,0.12)] to-[rgba(0,212,255,0.12)] text-[var(--accent)] font-mono font-extrabold shadow-[var(--glow)] flex-shrink-0 text-sm">IBM</div>
+                <span class="cert-status inline-flex items-center px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-[11px] tracking-[0.08em] uppercase font-mono text-[var(--accent)]"><i class="fas fa-certificate mr-1"></i>Professional</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold">IBM Authorized Generative AI Certification</h3>
+              <p class="text-[var(--muted)] text-sm">IBM SkillsBuild Authorized Coursework</p>
+              <p class="text-[var(--muted)] text-xs mt-1">Training in Large Language Model application deployments and contextual generative prompt engineering.</p>
+              <a class="verify-link inline-flex mt-3 text-[var(--accent-2)] font-bold text-sm" href="https://www.linkedin.com/in/toufik-ahmed-seu61" target="_blank" rel="noreferrer"><i class="fas fa-external-link-alt mr-1.5"></i>Verify Credential</a>
+            </div>
+          </article>
+
+          <article class="cert-card cyber-card rounded-[20px] bg-surface border border-line shadow-[var(--shadow)] p-3.5 sm:p-4 transition-all duration-250 hover:-translate-y-2 hover:border-[rgba(57,255,136,0.35)]">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80" alt="Digital Security Certificate" class="cert-cover w-full h-[170px] sm:h-[220px] object-cover rounded-[18px]" />
+            <div class="pt-4 px-1 pb-2">
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <div class="cert-logo w-[54px] h-[54px] rounded-[16px] inline-flex items-center justify-center border border-line bg-gradient-to-br from-[rgba(57,255,136,0.12)] to-[rgba(0,212,255,0.12)] text-[var(--accent)] font-mono font-extrabold shadow-[var(--glow)] flex-shrink-0 text-sm">SEC</div>
+                <span class="cert-status inline-flex items-center px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-[11px] tracking-[0.08em] uppercase font-mono text-[var(--accent)]"><i class="fas fa-check-circle mr-1"></i>Verified</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold">Digital Security Essentials Certificate</h3>
+              <p class="text-[var(--muted)] text-sm">Professional Security Track</p>
+              <p class="text-[var(--muted)] text-xs mt-1">Validates understanding of threat matrices, basic host defense architectures, and system vulnerabilities.</p>
+              <a class="verify-link inline-flex mt-3 text-[var(--accent-2)] font-bold text-sm" href="https://www.linkedin.com/in/toufik-ahmed-seu61" target="_blank" rel="noreferrer"><i class="fas fa-external-link-alt mr-1.5"></i>Verify Credential</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section py-24 lg:py-28 relative reveal" id="courses">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <p class="eyebrow font-mono text-sm font-extrabold tracking-[0.16em] uppercase mb-4 text-[var(--accent)] [text-shadow:var(--glow)]">
+            <i class="fas fa-circle text-[8px] mr-2 align-middle text-[var(--accent)]"></i>
+            COURSES // ACADEMIC &amp; SECTOR TRACKS
+          </p>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.06em] leading-[1.02]">Specialized Theoretical &amp; Applied Academics</h2>
+        </div>
+
+        <div class="course-timeline relative max-w-[980px] mx-auto mt-5">
+          <div class="course-item relative pl-8 sm:pl-12">
+            <span class="course-marker absolute left-[10px] sm:left-[18px] top-8 w-[14px] sm:w-[18px] h-[14px] sm:h-[18px] rounded-full bg-gradient-to-br from-[var(--accent)] to-[var(--accent-2)] shadow-[var(--glow)] border-2 border-[var(--bg)]"></span>
+            <div class="course-card cyber-card p-4 sm:p-5 rounded-[20px] bg-surface border border-line shadow-[var(--shadow)] transition-all duration-250 hover:-translate-y-2 hover:border-[rgba(57,255,136,0.35)]">
+              <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 items-start">
+                <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80" alt="Cryptography course" class="w-full sm:w-[180px] h-[90px] sm:h-[120px] object-cover rounded-[16px] border border-line flex-shrink-0" />
+                <div>
+                  <span class="course-tag inline-flex items-center px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-[11px] tracking-[0.08em] uppercase font-mono text-[var(--accent)]"><i class="fas fa-flask mr-1"></i>Advanced Course</span>
+                  <h3 class="text-base sm:text-lg font-bold mt-2">Applied Cryptography &amp; System Validation</h3>
                 </div>
-                <div class="contact-item">
-                    <p class="label">Email:</p>
-                    <p class="value">support@toufik.com</p>
-                </div>
+              </div>
+              <div class="flex flex-wrap gap-3 mt-3 mb-3 text-sm text-[var(--muted)]">
+                <span><strong class="text-[var(--text)]">Institution:</strong> Southeast University</span>
+                <span><strong class="text-[var(--text)]">Focus Area:</strong> AES/DES Algorithms, Playfair Cipher, Secure Key Exchanges</span>
+              </div>
+              <p class="text-[var(--muted)] text-sm">Rigorous study of data privacy transformations. Led practical modeling setups for encoding algorithms and analyzing block ciphers.</p>
             </div>
-            <div class="follow-me">
-                <p class="label">Follow me:</p>
-                <div class="social-icons">
-                    <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
-                    <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
-                    <a href="#" class="social-icon"><i class="fas fa-globe"></i></a>
+          </div>
+
+          <div class="course-item relative pl-8 sm:pl-12">
+            <span class="course-marker absolute left-[10px] sm:left-[18px] top-8 w-[14px] sm:w-[18px] h-[14px] sm:h-[18px] rounded-full bg-gradient-to-br from-[var(--accent)] to-[var(--accent-2)] shadow-[var(--glow)] border-2 border-[var(--bg)]"></span>
+            <div class="course-card cyber-card p-4 sm:p-5 rounded-[20px] bg-surface border border-line shadow-[var(--shadow)] transition-all duration-250 hover:-translate-y-2 hover:border-[rgba(57,255,136,0.35)]">
+              <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 items-start">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="Front end course" class="w-full sm:w-[180px] h-[90px] sm:h-[120px] object-cover rounded-[16px] border border-line flex-shrink-0" />
+                <div>
+                  <span class="course-tag inline-flex items-center px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-[11px] tracking-[0.08em] uppercase font-mono text-[var(--accent)]"><i class="fas fa-certificate mr-1"></i>Certification</span>
+                  <h3 class="text-base sm:text-lg font-bold mt-2">Introduction to Front-End Development</h3>
                 </div>
+              </div>
+              <div class="flex flex-wrap gap-3 mt-3 mb-3 text-sm text-[var(--muted)]">
+                <span><strong class="text-[var(--text)]">Platform:</strong> Industry Authorized curriculum</span>
+                <span><strong class="text-[var(--text)]">Focus Area:</strong> JavaScript Engine Core, DOM API, Semantics</span>
+              </div>
+              <p class="text-[var(--muted)] text-sm">Polished structural front-end rules. Standardized user journeys by converting complex backend system models into fast, modern interfaces.</p>
             </div>
-        </div>
-    </footer>
+          </div>
 
-    <footer class="footer-bottom-yellow">
-        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
-            <div class="footer-brand">
-                <img src="Logo2.png" alt="Logo" />
+          <div class="course-item relative pl-8 sm:pl-12">
+            <span class="course-marker absolute left-[10px] sm:left-[18px] top-8 w-[14px] sm:w-[18px] h-[14px] sm:h-[18px] rounded-full bg-gradient-to-br from-[var(--accent)] to-[var(--accent-2)] shadow-[var(--glow)] border-2 border-[var(--bg)]"></span>
+            <div class="course-card cyber-card p-4 sm:p-5 rounded-[20px] bg-surface border border-line shadow-[var(--shadow)] transition-all duration-250 hover:-translate-y-2 hover:border-[rgba(57,255,136,0.35)]">
+              <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 items-start">
+                <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80" alt="Blockchain course" class="w-full sm:w-[180px] h-[90px] sm:h-[120px] object-cover rounded-[16px] border border-line flex-shrink-0" />
+                <div>
+                  <span class="course-tag inline-flex items-center px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-[11px] tracking-[0.08em] uppercase font-mono text-[var(--accent)]"><i class="fas fa-cube mr-1"></i>Specialized Training</span>
+                  <h3 class="text-base sm:text-lg font-bold mt-2">Blockchain Engineering Frameworks</h3>
                 </div>
-            <p style="margin-left: auto;">© 2025 by Toufik. All Rights Reserved</p>
+              </div>
+              <div class="flex flex-wrap gap-3 mt-3 mb-3 text-sm text-[var(--muted)]">
+                <span><strong class="text-[var(--text)]">Institution:</strong> Technical Sector Certification</span>
+                <span><strong class="text-[var(--text)]">Focus Area:</strong> Consensus Layers, Distributed Ledgers, Cryptographic Hashes</span>
+              </div>
+              <p class="text-[var(--muted)] text-sm">Examined decentralized integrity mechanisms. Studied immutability structures, smart contract vulnerabilities, and fault-tolerant architectures.</p>
+            </div>
+          </div>
         </div>
-</footer>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-<script type="text/javascript">
-   (function(){
-      // You will get this Public Key in Phase 2
-      emailjs.init("3CwEL1gDpOCbS7ccE");
-   })();
-</script>
+      </div>
+    </section>
 
-    <script src="script.js"></script>
+    <section class="section py-24 lg:py-28 relative reveal" id="activities">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <p class="eyebrow font-mono text-sm font-extrabold tracking-[0.16em] uppercase mb-4 text-[var(--accent)] [text-shadow:var(--glow)]">
+            <i class="fas fa-circle text-[8px] mr-2 align-middle text-[var(--accent)]"></i>
+            ACTIVITIES // LEADERSHIP_LOGS
+          </p>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.06em] leading-[1.02]">Community Engagements and Leadership Directives</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <article class="activity-card p-4 rounded-[20px] bg-surface border border-line shadow-[var(--shadow)] transition-all duration-250 hover:-translate-y-2 hover:border-[rgba(57,255,136,0.35)]">
+            <div class="activity-icon w-[54px] h-[54px] rounded-[16px] inline-flex items-center justify-center border border-line bg-gradient-to-br from-[rgba(57,255,136,0.12)] to-[rgba(0,212,255,0.12)] text-[var(--accent)] font-mono font-extrabold shadow-[var(--glow)] mb-3 text-sm"><i class="fas fa-user-graduate"></i></div>
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="Class Representative" class="activity-image w-full h-[170px] sm:h-[210px] object-cover rounded-[18px]" />
+            <div class="mt-3">
+              <span class="activity-role inline-flex items-center px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-[11px] tracking-[0.08em] uppercase font-mono text-[var(--accent)]"><i class="fas fa-star mr-1"></i>Class Representative</span>
+              <h3 class="text-base sm:text-lg font-bold mt-2">Cryptography Academic Cohort</h3>
+              <p class="text-[var(--muted)] text-sm">Department of Computer Science &amp; Engineering</p>
+              <ul class="mt-3 pl-4 grid gap-2 text-sm text-[var(--muted)] list-disc">
+                <li>Managed coordination streams for advanced syllabus modules and cryptographic implementation tasks.</li>
+                <li>Served as the central node bridging academic instructors and students to maintain balanced lab paces.</li>
+                <li>Organized decentralized study groups to decode complex cryptographic proofs and primitive setups.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="activity-card p-4 rounded-[20px] bg-surface border border-line shadow-[var(--shadow)] transition-all duration-250 hover:-translate-y-2 hover:border-[rgba(57,255,136,0.35)]">
+            <div class="activity-icon w-[54px] h-[54px] rounded-[16px] inline-flex items-center justify-center border border-line bg-gradient-to-br from-[rgba(57,255,136,0.12)] to-[rgba(0,212,255,0.12)] text-[var(--accent)] font-mono font-extrabold shadow-[var(--glow)] mb-3 text-sm"><i class="fas fa-shield-halved"></i></div>
+            <img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=1200&q=80" alt="Center for Cyber Security" class="activity-image w-full h-[170px] sm:h-[210px] object-cover rounded-[18px]" />
+            <div class="mt-3">
+              <span class="activity-role inline-flex items-center px-3 py-1.5 rounded-full border border-line bg-[rgba(255,255,255,0.04)] text-[11px] tracking-[0.08em] uppercase font-mono text-[var(--accent)]"><i class="fas fa-shield mr-1"></i>Active General Member</span>
+              <h3 class="text-base sm:text-lg font-bold mt-2">Center for Cyber Security (CCS)</h3>
+              <p class="text-[var(--muted)] text-sm">Specialized Research Node @ SEU</p>
+              <ul class="mt-3 pl-4 grid gap-2 text-sm text-[var(--muted)] list-disc">
+                <li>Engage heavily in cyber-defense drills, active log analytics parsing, and threat tracking methods.</li>
+                <li>Contribute to institutional threat awareness setups and collaborative lab-solving sessions.</li>
+                <li>Audit standard attack vectors and write security mitigation reviews inside community channels.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section py-24 lg:py-28 relative reveal" id="contact">
+      <div class="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-[0.96fr_1.04fr] gap-6 lg:gap-8 items-start">
+        <div class="section-heading">
+          <p class="eyebrow font-mono text-sm font-extrabold tracking-[0.16em] uppercase mb-4 text-[var(--accent)] [text-shadow:var(--glow)]">
+            <i class="fas fa-circle text-[8px] mr-2 align-middle text-[var(--accent)]"></i>
+            CONTACT // ENCRYPTED_LINE
+          </p>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.06em] leading-[1.02] max-w-[15ch] mb-6">Establish Secure Communication</h2>
+          <p class="text-[var(--muted)] max-w-[62ch] mb-8">
+            Whether you are looking to hire a secure web specialist, collaborate on cyber vulnerability research, or discuss bug hunting write-ups—open a direct terminal socket below.
+          </p>
+
+          <div class="social-links flex flex-wrap gap-3" aria-label="Social media links">
+            <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub profile" class="w-12 h-12 inline-flex items-center justify-center rounded-full border border-line bg-surface text-[var(--text)] transition-all duration-200 hover:-translate-y-1 hover:border-[rgba(57,255,136,0.30)]">
+              <i class="fab fa-github text-lg"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/toufik-ahmed-seu61" target="_blank" rel="noreferrer" aria-label="LinkedIn profile" class="w-12 h-12 inline-flex items-center justify-center rounded-full border border-line bg-surface text-[var(--text)] transition-all duration-200 hover:-translate-y-1 hover:border-[rgba(57,255,136,0.30)]">
+              <i class="fab fa-linkedin-in text-lg"></i>
+            </a>
+            <a href="mailto:info.toufikahmed@gmail.com" aria-label="Email me" class="w-12 h-12 inline-flex items-center justify-center rounded-full border border-line bg-surface text-[var(--text)] transition-all duration-200 hover:-translate-y-1 hover:border-[rgba(57,255,136,0.30)]">
+              <i class="fas fa-envelope text-lg"></i>
+            </a>
+            <a href="https://tryhackme.com" target="_blank" rel="noreferrer" aria-label="TryHackMe profile" class="w-12 h-12 inline-flex items-center justify-center rounded-full border border-line bg-surface text-[var(--text)] transition-all duration-200 hover:-translate-y-1 hover:border-[rgba(57,255,136,0.30)]">
+              <i class="fas fa-skull text-lg"></i>
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form terminal-form p-6 sm:p-8 bg-surface border border-line rounded-[20px] shadow-[var(--shadow)]">
+          <div class="mb-4">
+            <label for="name" class="block mb-2 font-bold text-sm"><i class="fas fa-user text-[var(--accent)] mr-1.5"></i>Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter identity" required class="w-full border border-line rounded-[14px] bg-[color-mix(in_srgb,var(--bg-elevated)_80%,transparent)] text-[var(--text)] px-4 py-3.5 outline-none text-sm placeholder:text-[color-mix(in_srgb,var(--muted)_70%,transparent)] focus:border-[rgba(57,255,136,0.50)] focus:shadow-[0_0_0_4px_rgba(57,255,136,0.10)]" />
+          </div>
+          <div class="mb-4">
+            <label for="email" class="block mb-2 font-bold text-sm"><i class="fas fa-envelope text-[var(--accent)] mr-1.5"></i>Your Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter return socket/email" required class="w-full border border-line rounded-[14px] bg-[color-mix(in_srgb,var(--bg-elevated)_80%,transparent)] text-[var(--text)] px-4 py-3.5 outline-none text-sm placeholder:text-[color-mix(in_srgb,var(--muted)_70%,transparent)] focus:border-[rgba(57,255,136,0.50)] focus:shadow-[0_0_0_4px_rgba(57,255,136,0.10)]" />
+          </div>
+          <div class="mb-4">
+            <label for="subject" class="block mb-2 font-bold text-sm"><i class="fas fa-tag text-[var(--accent)] mr-1.5"></i>Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Define objective" required class="w-full border border-line rounded-[14px] bg-[color-mix(in_srgb,var(--bg-elevated)_80%,transparent)] text-[var(--text)] px-4 py-3.5 outline-none text-sm placeholder:text-[color-mix(in_srgb,var(--muted)_70%,transparent)] focus:border-[rgba(57,255,136,0.50)] focus:shadow-[0_0_0_4px_rgba(57,255,136,0.10)]" />
+          </div>
+          <div class="mb-4">
+            <label for="message" class="block mb-2 font-bold text-sm"><i class="fas fa-terminal text-[var(--accent)] mr-1.5"></i>Message</label>
+            <textarea id="message" name="message" rows="6" placeholder="Transmission payload goes here..." required class="w-full border border-line rounded-[14px] bg-[color-mix(in_srgb,var(--bg-elevated)_80%,transparent)] text-[var(--text)] px-4 py-3.5 outline-none text-sm placeholder:text-[color-mix(in_srgb,var(--muted)_70%,transparent)] focus:border-[rgba(57,255,136,0.50)] focus:shadow-[0_0_0_4px_rgba(57,255,136,0.10)] resize-y"></textarea>
+          </div>
+          <button class="btn btn-primary w-full inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-bold bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] text-[#02120a] shadow-[var(--glow)] transition-all duration-200 hover:-translate-y-1 cursor-pointer border-0 text-sm sm:text-base" type="submit">
+            <i class="fas fa-rocket"></i> Execute Transmission
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <button class="chat-fab fixed right-5 bottom-5 w-[62px] h-[62px] rounded-full border-0 bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] text-[#02120a] font-black shadow-[var(--glow)] cursor-pointer z-[1200] transition-all duration-200 hover:-translate-y-1.5 flex items-center justify-center text-2xl" id="chatFab" type="button" aria-label="Open chatbot">
+    <i class="fas fa-robot"></i>
+  </button>
+
+  <button class="scroll-top-fab fixed right-5 bottom-[6.5rem] w-[62px] h-[62px] rounded-full border-0 bg-gradient-to-r from-[var(--accent-2)] to-[var(--accent)] text-[#02120a] font-black shadow-[var(--glow)] cursor-pointer z-[1200] transition-all duration-200 flex items-center justify-center text-xl" id="scrollTopBtn" type="button" aria-label="Scroll to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <aside class="chat-widget fixed right-5 bottom-[5.9rem] w-[390px] max-w-[calc(100vw-2.5rem)] rounded-[24px] bg-[var(--bg-elevated)] border border-line shadow-[var(--shadow)] overflow-hidden z-[1200] hidden" id="chatWidget" aria-label="Portfolio assistant chat" aria-hidden="true">
+    <div class="chat-header flex items-center justify-between gap-4 px-4 py-3.5 border-b border-line bg-[var(--surface-strong)]">
+      <div>
+        <strong class="text-sm"><i class="fas fa-terminal text-[var(--accent)] mr-2"></i>Terminal Assistant</strong>
+        <p class="text-[var(--muted)] text-xs mt-0.5">Automated portfolio helper</p>
+      </div>
+      <button class="chat-close w-[38px] h-[38px] rounded-full border border-line bg-surface text-[var(--text)] cursor-pointer transition-all duration-200 hover:-translate-y-1" id="chatClose" type="button" aria-label="Close chatbot">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="chat-messages grid gap-3 p-4 max-h-[280px] overflow-y-auto font-mono text-sm" id="chatMessages">
+      <div class="chat-message bot p-3 rounded-[16px] bg-[rgba(57,255,136,0.10)] border border-[rgba(57,255,136,0.18)]">
+        <span class="text-[var(--accent)]">$</span> hi. i'm an automated assistant. ask about hiring, research, or projects.
+      </div>
+    </div>
+    <form class="chat-form flex gap-3 px-4 py-3 border-t border-line" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Type a command or question..." autocomplete="off" class="flex-1 border border-line rounded-[14px] bg-[color-mix(in_srgb,var(--bg-elevated)_80%,transparent)] text-[var(--text)] px-4 py-3 outline-none text-sm placeholder:text-[color-mix(in_srgb,var(--muted)_70%,transparent)] focus:border-[rgba(57,255,136,0.50)] font-mono" />
+      <button type="submit" class="border-0 rounded-[14px] px-4 bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] text-[#02120a] font-extrabold cursor-pointer text-sm"><i class="fas fa-paper-plane"></i></button>
+    </form>
+  </aside>
+
+  <footer class="footer py-5 px-0 border-t border-line">
+    <div class="container mx-auto px-4 flex flex-wrap items-center justify-between gap-4 text-[var(--muted)] text-sm">
+      <p><i class="fas fa-copyright mr-1"></i>2026 Toufik Ahmed Momin. All rights reserved.</p>
+      <a href="#top" id="backToTop" class="text-[var(--accent-2)] font-bold hover:opacity-85 transition-opacity"><i class="fas fa-arrow-up mr-1.5"></i>Back to top</a>
+    </div>
+  </footer>
+
+  <script>
+  (function() {
+    var canvas = document.getElementById('matrixCanvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEF<>/{}[]|&^%$#@!';
+    var fontSize = 14;
+    var columns, drops;
+
+    function resize() {
+      columns = Math.floor(canvas.width / fontSize);
+      drops = Array(columns).fill(1);
+    }
+
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+    resize();
+    window.addEventListener('resize', function() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      resize();
+    });
+
+    function draw() {
+      ctx.fillStyle = 'rgba(5, 8, 22, 0.05)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#39ff88';
+      ctx.font = fontSize + 'px monospace';
+
+      for (var i = 0; i < drops.length; i++) {
+        var text = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillStyle = Math.random() > 0.98 ? '#00d4ff' : '#39ff88';
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+    }
+
+    setInterval(draw, 45);
+  })();
+  </script>
+  <script src="script.js"></script>
 </body>
 </html>
